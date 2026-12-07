@@ -1,0 +1,196 @@
+# ProEA trading tools for AI agents
+
+Trading tools your AI agent can call. Backtest rules on your own price file, with signals read on the close, fills at the next open and an out-of-sample part reported apart; read indicator values, the ones TA-Lib also has checked against it value by value; measure a trade journal in R; simulate risk of ruin and Monte Carlo equity paths. And the numbers a futures or forex prop trader checks every day: prop firm rules, CME futures hours and roll dates, ICT killzone times, each rule with the firm's own page and the date it was read.
+
+**Free. No account, no API key.** The server is hosted (`https://proea.app/api/mcp`, streamable HTTP, read-only), so nothing runs on your machine: 43 tools and 9 worked questions. Each answer links the proea.app page that does the same job, so a person can check it.
+
+## Install
+
+**Claude Code, as a plugin** (the server, the guide and the nine commands below):
+
+```bash
+/plugin marketplace add srarr/proea-agent-kit
+/plugin install proea@proea
+```
+
+**Claude Code, the server only:**
+
+```bash
+claude mcp add --transport http --scope user proea-free https://proea.app/api/mcp
+```
+
+**Cursor** (`~/.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "proea": {
+      "url": "https://proea.app/api/mcp"
+    }
+  }
+}
+```
+
+**VS Code** (`.vscode/mcp.json`):
+
+```json
+{
+  "servers": {
+    "proea": {
+      "type": "http",
+      "url": "https://proea.app/api/mcp"
+    }
+  }
+}
+```
+
+**claude.ai or ChatGPT:** add a custom connector with the URL `https://proea.app/api/mcp`.
+
+**Any other agent:** tell it
+
+> set up ProEA — https://proea.app/skill.md
+
+## Ask it
+
+With the plugin, each job is one command; put your own case after it in plain words:
+
+| Command | Job | Worked |
+|---|---|---|
+| `/proea:killzones XAUUSD` | Where the day's high and low form, by ICT killzone | [page](https://proea.app/en/agents/killzone-study) |
+| `/proea:prop 50K futures, $3,000 this cycle, largest day $1,100` | Which prop firms would pay out this cycle | [page](https://proea.app/en/agents/prop-challenge-check) |
+| `/proea:day ES on Apex 50K from London, 8-point stop` | Plan a futures prop trading day | [run](examples/futures-prop-day.md) |
+| `/proea:limits 100K account, ES, 6-point stop` | Contract caps at every futures prop firm | [run](examples/prop-contract-limits-by-firm.md) |
+| `/proea:bots only firms that allow a VPS` | Which futures prop firms allow bots | [run](examples/bot-friendly-prop-firms.md) |
+| `/proea:news FTMO funded, XAUUSD, 2026-12-04 13:29 UTC` | Did these trades fall inside a news window | [run](examples/news-window-trade-check.md) |
+| `/proea:desk XAUUSD, FTMO 200K, London, 1% risk, $5 stop` | Pre-trade desk check for an FTMO trade | [run](examples/pre-trade-desk.md) |
+| `/proea:pine NinjaScript, code below` | Convert an MT4 indicator to Pine Script and check it | [run](examples/mt4-to-pine-check.md) |
+| `/proea:backtest RSI(2) under 10 above the 200-day average, exit over 70, spy.csv` | Backtest trading rules on a price file, then stress the result | [run](examples/backtest-my-rules.md) |
+
+Without the plugin, the same nine are the server's prompts (your client's prompt or `/` menu). Or ask in plain words, starting with "Using ProEA":
+
+- **Where the day's high and low form, by ICT killzone** — https://proea.app/agent-killzones
+
+  > Using ProEA, on Bitcoin's 5-minute candles, which ICT killzone held the day's high most often, and how does that compare with the window's share of the day and a random walk's share? Say how many days were counted.
+- **Which prop firms would pay out this cycle** — https://proea.app/agent-prop
+
+  > Using ProEA, compare prop firm payouts for a 100k futures account where I made $4,200 this cycle and my best day was $1,900. Which firms would pay out, and what blocks the others?
+- **Plan a futures prop trading day** — https://proea.app/agent-day
+
+  > Using ProEA, plan my futures prop day: I trade NQ on a Topstep 50K Express Funded Account from Bangkok with a 20-point stop. Is the market open and when does that change, when must I be flat, how many contracts fit under my loss limits, what are 20 points worth, and is a roll coming up?
+- **Contract caps at every futures prop firm** — https://proea.app/agent-limits
+
+  > Using ProEA, for a 50K futures prop account and a 20-point NQ stop, how many NQ or MNQ contracts fit under the loss limits at each firm ProEA tracks? One row per firm: today's cap, what holds the size down, the loss at the stop, and the date the rules were read.
+- **Which futures prop firms allow bots** — https://proea.app/agent-bots
+
+  > Using ProEA, which futures prop firms let a TradingView alert or a bot trade the account? For each one that does, check its trade copier rules and whether it allows a VPS, and quote the firm's own words with the date they were read.
+- **Did these trades fall inside a news window** — https://proea.app/agent-news
+
+  > Using ProEA, I trade XAUUSD on an FTMO account. Did any of these trades fill inside FTMO's news window: 2026-12-04 13:29 UTC, 2026-12-04 13:45 UTC and 2026-12-03 15:00 UTC? Name the release behind any that did, and quote the rule.
+- **Pre-trade desk check for an FTMO trade** — https://proea.app/agent-desk
+
+  > Using ProEA, run a pre-trade desk check for XAUUSD on a funded FTMO 100K account (Standard) from Bangkok, risking 0.5% with an $8 stop per ounce. Session desk: am I in a killzone now, and when is the next one? News desk: is FTMO's news window in force, and when is the next one? Stats desk: which killzone held gold's daily high and low most often? Risk desk: how many lots fit? Rules desk: may I hold overnight and over the weekend? Then write the desk memo: go, wait or stand aside, and why, without calling a direction.
+- **Convert an MT4 indicator to Pine Script and check it** — https://proea.app/agent-pine
+
+  > Using ProEA, convert the MQL4 indicator below to Pine Script v6, then check the Pine for repaint risks and anything v6 rejects. List the lines I have to finish by hand, and tell me where to compile it. (Paste your .mq4 code below this line.)
+- **Backtest trading rules on a price file, then stress the result** — https://proea.app/agent-backtest
+
+  > Using ProEA, backtest these rules on the price file I attached: go long when RSI(2) is under 10 and the close is above the 200-day average, exit when RSI(2) is over 70 or after 15 bars, stop 5% below the fill, 0.05% fees. Keep the last 30% of bars out of sample, show me both parts and the fill rules, tell me where the last close sits against its averages, then run the backtest's win rate and its average win over its average loss through a Monte Carlo of the next 100 trades, risking 1% a trade. Send the file's bars as they are; don't type prices.
+
+## A real run
+
+Using ProEA, plan my futures prop day: I trade NQ on a Topstep 50K Express Funded Account from Bangkok with a 20-point stop. Is the market open and when does that change, when must I be flat, how many contracts fit under my loss limits, what are 20 points worth, and is a roll coming up?
+
+- `futures_market_hours`: Equity index: open now; closed from 2026-12-05 05:00 Bangkok. Topstep: flat by 15:10 America/Chicago (2026-12-05 04:10 Bangkok). Next holiday: Christmas Eve (2026-12-24). Hours checked 2026-10-25.
+- `prop_contract_limits`: Topstep, Express Funded Account (XFA): no size yet. 6 of the firm's pages to read, each with its edit date (ProEA last read them 2026-11-26); one prints its terms only in a picture. The checklist names the terms to send back in the second call.
+- `prop_contract_limits`: Topstep, Express Funded Account (XFA), on its pages' terms as read 2026-12-07: cap today 2 NQ or 20 MNQ; fits 2 NQ or 20 MNQ, held down by today's contract cap; loss at the stop $800. Against ProEA's reading of 2026-11-26: no term differs.
+- `futures_contract_specs`: 20 points is 80 ticks: $400 per NQ contract (tick 0.25 = $5). Specs read 2026-10-25.
+- `futures_roll_calendar`: Front NQZ26: roll Mon 14 Dec 2026, last trading day Fri 18 Dec 2026; then NQH27.
+
+Run on 2026-12-04 at 14:00 UTC by the same code the server runs; every call's arguments are in [examples/](examples/).
+
+## Try it without an agent
+
+The server answers plain JSON-RPC, so one request shows what an agent gets back:
+
+```bash
+curl -s https://proea.app/api/mcp \
+  -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"killzone_times","arguments":{"timezone":"Europe/London"}}}'
+```
+
+## Backtest a price file from the shell
+
+In Claude Code, Codex or a terminal, jq puts the file into the request and curl sends it, so the bars never pass through the model or get retyped. About 3,000 daily bars fit one call; for a longer file keep the header row and the last 3,000 rows. Change the rules in `strategy`:
+
+```bash
+jq -Rsc '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"backtest_strategy",arguments:{bars:.,strategy:{"side":"long","entry":{"all":[{"left":{"ind":"ema","period":20},"op":"crosses_above","right":{"ind":"ema","period":50}}]},"exit":{"all":[{"left":{"ind":"ema","period":20},"op":"crosses_below","right":{"ind":"ema","period":50}}]},"stop":{"atr":2},"position_size":{"risk_percent":1},"fee_percent":0.05},out_of_sample_percent:30}}}' 'prices.csv' |
+  curl -sS https://proea.app/api/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' --data-binary @- |
+  sed -n -e 's/^data: //' -e '/^{/p' |
+  jq 'if .result == null then (.error | if type == "object" then .message else . end) elif .result.isError then .result.content[0].text else (.result.content[0].text | fromjson | {data, warnings, rules_in_words, in_sample, out_of_sample, conventions, page}) end'
+```
+
+It prints the rules as the tool read them, the in-sample and out-of-sample results (each with `hold_return_pct`, holding the market over the same bars), the fill conventions and the page that runs the same backtest in a browser: https://proea.app/en/tools/strategy-backtester.
+
+## Tools
+
+| Tool | Answers |
+|---|---|
+| `killzone_times` | ICT killzone times |
+| `forex_sessions` | Forex market sessions |
+| `forex_position_size` | Forex position size |
+| `gold_lot_size` | Gold (XAUUSD) lot size |
+| `futures_position_size` | Futures position size |
+| `crypto_fixed_risk_size` | Crypto futures fixed-risk position size |
+| `killzone_study` | Killzone study counts |
+| `compare_prop_firms` | Prop firm payout and rule comparison |
+| `prop_firm_rule_changes` | Prop firm rule change log |
+| `listing_pump_stats` | Crypto listing pump and retrace stats |
+| `token_unlock_impact` | Token unlock price impact stats |
+| `gap_fill_probability` | Opening gap fill probability stats |
+| `orb_breakout_stats` | Opening range breakout (ORB) stats |
+| `asset_correlation_break` | Cross-asset correlation and 2-sigma divergence |
+| `macro_event_reaction` | Macro economic release reaction ranges |
+| `stock_earnings_moves` | 12-quarter US stock earnings moves |
+| `stock_dilution_risk` | SEC EDGAR stock dilution risk and cash runway |
+| `market_seasonality_profile` | 10 to 15-year market seasonality profile |
+| `crypto_funding_arb_spreads` | Cross-exchange crypto perpetual funding spreads |
+| `dividend_recovery_days` | 5-year ex-dividend recovery days and tax drag |
+| `prop_contract_limits` | Futures prop firm contract limits and loss lines |
+| `prop_news_window` | Prop firm news trading window |
+| `prop_vps_ea_rules` | Prop firm VPS, VPN and EA rules |
+| `prop_copy_trading_rules` | Futures prop firm trade copier rules |
+| `prop_automation_rules` | Futures prop firm bot and automation rules |
+| `ftmo_rules` | What FTMO allows, by account stage |
+| `futures_market_hours` | CME futures market hours and holidays |
+| `futures_contract_specs` | Futures contract specs and move value |
+| `futures_margin` | Futures margin and notional value |
+| `futures_roll_calendar` | Futures roll and expiry calendar |
+| `pine_script_check` | Pine Script repaint and v6 check |
+| `pine_v6_convert` | Pine Script v5 to v6 converter |
+| `convert_to_pine` | Convert MQL4, MQL5, NinjaScript, thinkScript or cTrader code to Pine Script |
+| `pine_to_mql5_plan` | Pine Script to MQL5 port plan |
+| `pine_compiler_error` | Pine Script compiler error explained |
+| `tradingview_webhook_check` | TradingView webhook alert message check |
+| `backtest_strategy` | Backtest a rule-based strategy on your own price bars |
+| `technical_indicators` | Technical indicator values on your own price bars |
+| `trade_journal_stats` | Trade journal stats in R |
+| `risk_of_ruin` | Risk of ruin for a win rate, reward and risk per trade |
+| `monte_carlo_equity` | Monte Carlo equity paths for a win rate, reward and risk per trade |
+| `prop_challenge_replay` | Prop challenge replay of a backtest's trades |
+| `prop_consistency_check` | Prop firm consistency rule on an account's trading days |
+
+## Rules change: report one
+
+Prop firms change their rules every few weeks. Every rule answer says when it was read and from which page. When a firm's page says something else, open an issue ("A rule changed") or a pull request with the template in `.github/`: the firm, the rule, what it says now, the firm's own page, and the date you read it. A firm can report its own change the same way.
+
+We read the firm's page. When it holds, the tool, the dataset and the proea.app page change together, with the new read date.
+
+## Limits
+
+- The tools calculate from rules and data read on the dates they state. They don't see your account, and a firm can change a rule after its read date: check the firm's own page before you trade on it.
+- Statistics are counts of past days, not forecasts. A backtest is the past on the bars you send: more tuning on the same bars widens the gap between its in-sample and out-of-sample parts.
+- Nothing here places a trade or is financial advice.
+
+## License
+
+The files in this repository are MIT licensed. The data the server returns is served by https://proea.app under its terms (https://proea.app/en/legal/terms).

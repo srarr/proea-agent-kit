@@ -1,0 +1,19 @@
+{
+  "name": "proea",
+  "version": "1.0.0",
+  "description": "Backtests and indicators on your own price bars, trade journal statistics in R, risk of ruin and Monte Carlo paths, prop firm rules, CME futures hours, specs and roll dates, ICT killzone and session times, position sizes and measured market statistics, as tools your AI agent can call. Free, no account; every rule answer carries its source and the date it was read.",
+  "author": {
+    "name": "ProEA",
+    "url": "https://proea.app"
+  },
+  "homepage": "https://proea.app/en/mcp",
+  "repository": "https://github.com/srarr/proea-agent-kit",
+  "license": "MIT",
+  "keywords": [
+    "trading",
+    "prop-firm",
+    "futures",
+    "forex",
+    "mcp"
+  ]
+}
