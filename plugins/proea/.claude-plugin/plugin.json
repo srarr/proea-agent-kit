@@ -9,6 +9,7 @@
   "homepage": "https://proea.app/en/mcp",
   "repository": "https://github.com/srarr/proea-agent-kit",
   "license": "MIT",
+  "privacyPolicyUrl": "https://proea.app/en/legal/privacy",
   "keywords": [
     "trading",
     "prop-firm",

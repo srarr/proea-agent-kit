@@ -101,7 +101,7 @@ Worked questions, each with the calls it takes:
 ## Workflow: backtest rules on a price file
 
 1. Turn the human's rules into `backtest_strategy`'s `strategy` (entry and exit conditions, stop, target, size, `fee_percent`, `slippage_percent`) and set `out_of_sample_percent` (30 is a fair start). `technical_indicators` reads the lines on the last bar first, when a level is in doubt.
-2. Send the bars from the file, never typed or remembered prices. With a shell, send the file straight to the server so the bars never pass through you (about 3,000 daily bars fit a call; for a longer file keep the header row and the last 3,000 rows):
+2. Send the bars from the file, never typed or remembered prices. With a shell, send the file straight to the server so the bars never pass through you. A call takes the file's text up to 188,416 characters, not a number of rows: about 3,000 daily bars, or about 2,000 rows of an hourly exchange export with eight-decimal prices and a volume column. For a longer file keep the header row and the last rows that fit:
 
 ```bash
 jq -Rsc '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"backtest_strategy",arguments:{bars:.,strategy:{"side":"long","entry":{"all":[{"left":{"ind":"ema","period":20},"op":"crosses_above","right":{"ind":"ema","period":50}}]},"exit":{"all":[{"left":{"ind":"ema","period":20},"op":"crosses_below","right":{"ind":"ema","period":50}}]},"stop":{"atr":2},"position_size":{"risk_percent":1},"fee_percent":0.05},out_of_sample_percent:30}}}' 'prices.csv' |

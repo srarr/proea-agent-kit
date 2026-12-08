@@ -19,12 +19,18 @@ Trading tools your AI agent can call. Backtest rules on your own price file, wit
 claude mcp add --transport http --scope user proea-free https://proea.app/api/mcp
 ```
 
+**Gemini CLI, as an extension** (the server):
+
+```bash
+gemini extensions install https://github.com/srarr/proea-agent-kit
+```
+
 **Cursor** (`~/.cursor/mcp.json`):
 
 ```json
 {
   "mcpServers": {
-    "proea": {
+    "proea-free": {
       "url": "https://proea.app/api/mcp"
     }
   }
@@ -36,7 +42,7 @@ claude mcp add --transport http --scope user proea-free https://proea.app/api/mc
 ```json
 {
   "servers": {
-    "proea": {
+    "proea-free": {
       "type": "http",
       "url": "https://proea.app/api/mcp"
     }
@@ -45,6 +51,8 @@ claude mcp add --transport http --scope user proea-free https://proea.app/api/mc
 ```
 
 **claude.ai or ChatGPT:** add a custom connector with the URL `https://proea.app/api/mcp`.
+
+**Another app:** each app's own button, command or steps are at https://proea.app/en/connect.
 
 **Any other agent:** tell it
 
