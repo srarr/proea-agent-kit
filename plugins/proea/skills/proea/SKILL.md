@@ -1,6 +1,6 @@
 ---
 name: proea
-description: "ProEA's trading tools for prop firm rules, backtests, Pine Script and trade math. Use when someone asks whether a backtest or a trade history would pass a prop firm challenge, what a prop firm allows (loss lines, contract caps, news, VPS, EA and copier rules for Topstep, Apex, Lucid, FTMO, FundedNext and more), to backtest rules or read indicator values on their own price bars, for trade journal statistics in R, risk of ruin or Monte Carlo equity paths, CME futures hours, specs, margins or roll dates, ICT killzone or session times in a time zone, a position size for a named instrument, measured market statistics (killzones, gap fills, opening ranges, macro releases, earnings moves, seasonality), or for Pine Script work (repaint and v6 checks, MQL, NinjaScript, thinkScript or cTrader code to Pine, compiler errors, webhook alerts). Answers state their source or method and link the proea.app page for the same job."
+description: "ProEA's trading tools for prop firm rules, backtests, Pine Script and trade math. Use when someone asks whether a backtest or a trade history would pass a prop firm challenge, what their own prop account can still lose today, what a prop firm allows (loss lines, contract caps, news, VPS, EA and copier rules for Topstep, Apex, Lucid, FTMO, FundedNext and more), to backtest rules or read indicator values on their own price bars, for trade journal statistics in R, risk of ruin or Monte Carlo paths, CME futures hours, specs, margins or roll dates, ICT killzone or session times in a time zone, a position size for a named instrument, measured market statistics (killzones, gap fills, opening ranges, macro releases, earnings moves, seasonality), or for Pine Script work (repaint and v6 checks, MQL, NinjaScript, thinkScript or cTrader code to Pine, compiler errors, webhook alerts). Answers state their source or method."
 ---
 
 # ProEA: trading tools for your agent
@@ -16,7 +16,7 @@ Take the first case that holds.
 
 ## Set up
 
-The free server needs no account (43 tools, no price, nothing stored):
+The free server needs no account (45 tools, no price, nothing stored):
 
 ```bash
 claude mcp add --transport http --scope user proea-free https://proea.app/api/mcp
@@ -75,6 +75,8 @@ curl -fsSL https://proea.app/install.sh | sh
 | `trade_journal_stats` | Trade journal stats in R | free |
 | `risk_of_ruin` | Risk of ruin for a win rate, reward and risk per trade | free |
 | `monte_carlo_equity` | Monte Carlo equity paths for a win rate, reward and risk per trade | free |
+| `prop_account_status` | Prop account status from its own days | free |
+| `prop_firm_finder` | Prop firms by what they allow | free |
 
 ## One question, several calls
 
@@ -97,6 +99,11 @@ Worked questions, each with the calls it takes:
 - Ask your AI agent for a pre-trade desk check: session, news, stats, size and rules: https://proea.app/en/agents/pre-trade-desk
 - Ask your AI agent to turn an MT4 indicator into Pine Script and check it: https://proea.app/en/agents/mt4-to-pine-check
 - Ask your AI agent to backtest your trading rules on your own price file: https://proea.app/en/agents/backtest-my-rules
+- Ask your AI agent how much room your prop accounts have left today: https://proea.app/en/agents/prop-account-status
+- Ask your AI agent why your prop challenge failed: https://proea.app/en/agents/failed-prop-challenge-review
+- Ask your AI agent which prop firms allow your EA, VPS or trade copier: https://proea.app/en/agents/prop-firms-by-what-they-allow
+- Ask your AI agent to check your MT5 or cTrader prop account against its rules: https://proea.app/en/agents/mt5-ctrader-prop-account-check
+- Ask your AI agent how often the opening range breakout and the gap fill work: https://proea.app/en/agents/opening-range-gap-stats
 
 ## Workflow: backtest rules on a price file
 
@@ -115,6 +122,19 @@ jq -Rsc '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"backtest_strategy
 3. Without a shell, send the file's text as `bars`, unchanged.
 4. Check `data` (bars read, first and last, interval, rows skipped) and `warnings` first: they show the file was read as meant. Then report `rules_in_words`, `in_sample` beside `out_of_sample` (with `hold_return_pct`, holding the market over the same bars), the costs and the `conventions`.
 5. To stress the result, `monte_carlo_equity` with its win rate and its average win over its average loss, only when it has both wins and losses. Say how many trades it rests on; a few dozen is a small sample (https://proea.app/en/tools/backtest-sample-size-calculator).
+
+## Workflow: opening range and gap statistics
+
+1. One of ProEA's 16 measured markets (NQ, ES, SPY, QQQ, gold, Bitcoin and others): `orb_breakout_stats` and `gap_fill_probability` are free. Say the sample with the number: the opening range tables hold 50 to 100 sessions a market, measured to the date in the answer.
+2. Another instrument or session: the tables cover the 16 markets only. Say so rather than stretching a market's numbers onto another.
+
+## Workflow: a prop account, from its own numbers
+
+1. Which account: `prop_account_status` takes `challenge` (a preset: one firm and size each, with the date its page was read) or `rules`, the terms the firm's own page states for the account's size, in dollars. For a firm or size with no preset, read the firm's page now and send `rules`; say in the answer that the terms are as you read them.
+2. Its results: `days` (one closed result per trading day, losses negative) or `trades` (the account's export as text, read trade by trade inside each day). Add `today` while the day is in progress, `dashboard_floor_usd` when the human gives the max loss line their firm shows, and `risk_per_trade_usd` for the count of full stops.
+3. Where the trading platform's own MCP server is in this session (MetaTrader 5: `get_trading_history_orders`; cTrader: its trade history tool), read the closed deals there and add them up by trading day for `days`. Never ask for or send a login, and place no order.
+4. Report `status.line` first; then the balance, the max loss line and where it came from (`floor_from`), today's loss room and the stops it holds, what is still needed and the consistency cap, every entry in `notes`, and `limits` in a line. Give `workspace.link` as it is: it opens the same account in the browser, with its numbers in the link's fragment. The firm's dashboard decides.
+5. A firm that must allow several things at once (an EA, a VPS, a VPN, a trade copier): `prop_firm_finder` with `needs` joins the firms' own pages in one call. A firm it didn't read for a need is unread, not refused.
 
 ## Answering with ProEA
 

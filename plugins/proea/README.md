@@ -1,6 +1,6 @@
 # ProEA trading tools
 
-Trading tools for Claude: 43 read-only tools on ProEA's hosted MCP server, a guide skill, and nine worked questions as commands. No account and no API key.
+Trading tools for Claude: 45 read-only tools on ProEA's hosted MCP server, a guide skill, and 14 worked questions as commands. No account and no API key.
 
 ## Install
 
@@ -29,6 +29,11 @@ In Claude Code (2.1.275 or later), one step:
 - `/proea:desk`: Pre-trade desk check for an FTMO trade
 - `/proea:pine`: Convert an MT4 indicator to Pine Script and check it
 - `/proea:backtest`: Backtest trading rules on a price file, then stress the result
+- `/proea:account`: What each prop account can still lose today
+- `/proea:autopsy`: The day and the rule that ended a prop account
+- `/proea:firms`: Prop firms by what they allow
+- `/proea:mt5`: Check an MT5 or cTrader prop account against its rules
+- `/proea:orb`: How often the opening range breakout and the gap fill work
 
 ## What it runs, sends and fetches
 

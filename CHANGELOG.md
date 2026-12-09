@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- Four questions about your own prop account, as commands and MCP prompts: `/proea:account`, `/proea:mt5`, `/proea:autopsy`, `/proea:firms`. What today can still lose on each account, an MT5 or cTrader account read from the platform's own history, the day and the rule a failed account ended on, and the firms that allow an EA, a VPS, a VPN or a trade copier.
+- Two tools behind them on the free server, `prop_account_status` and `prop_firm_finder`: 45 read-only tools and 14 worked questions now.
+- One question about measured statistics, `/proea:orb`: how often the opening range breakout and the gap fill worked on one market, each figure with its number of sessions and the date measured.
+- Real runs of twelve questions in `examples/`. The accounts in the four account questions are made up, and each example says so.
+
 ## 1.0.1
 
 - Every skill's description now says when it applies ("Use when someone …").

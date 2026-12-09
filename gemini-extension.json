@@ -1,7 +1,7 @@
 {
   "name": "proea",
-  "version": "1.0.1",
-  "description": "Prop firm rules for Topstep, Apex, Lucid, FTMO and FundedNext, a TradingView or MT5 backtest replayed against a prop firm challenge, backtests and indicators on your own price bars, Pine Script checks and conversions, trade journal statistics in R, risk of ruin and Monte Carlo paths, CME futures hours, specs and roll dates, ICT killzone and session times and position sizes, as tools your AI agent can call. No account or API key; every rule answer carries its source and the date it was read.",
+  "version": "1.1.0",
+  "description": "Prop firm rules for Topstep, Apex, Lucid, FTMO and FundedNext, a TradingView or MT5 backtest replayed against a prop firm challenge, a prop account read against its rules from its own results, backtests and indicators on your own price bars, Pine Script checks and conversions, trade journal statistics in R, risk of ruin and Monte Carlo paths, CME futures hours, specs and roll dates, ICT killzone and session times and position sizes, as tools your AI agent can call. No account or API key; every rule answer carries its source and the date it was read.",
   "mcpServers": {
     "proea-free": {
       "url": "https://proea.app/api/mcp",

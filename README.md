@@ -2,11 +2,11 @@
 
 Trading tools your AI agent can call. Backtest rules on your own price file, with signals read on the close, fills at the next open and an out-of-sample part reported apart; read indicator values, the ones TA-Lib also has checked against it value by value; measure a trade journal in R; simulate risk of ruin and Monte Carlo equity paths. And the numbers a futures or forex prop trader checks every day: prop firm rules, CME futures hours and roll dates, ICT killzone times, each rule with the firm's own page and the date it was read.
 
-**Free. No account, no API key.** The server is hosted (`https://proea.app/api/mcp`, streamable HTTP, read-only), so nothing runs on your machine: 43 tools and 9 worked questions. Each answer links the proea.app page that does the same job, so a person can check it.
+**Free. No account, no API key.** The server is hosted (`https://proea.app/api/mcp`, streamable HTTP, read-only), so nothing runs on your machine: 45 tools and 14 worked questions. Each answer links the proea.app page that does the same job, so a person can check it.
 
 ## Install
 
-**Claude Code, as a plugin** (the server, the guide and the nine commands below):
+**Claude Code, as a plugin** (the server, the guide and the 14 commands below):
 
 ```bash
 /plugin marketplace add srarr/proea-agent-kit
@@ -73,8 +73,13 @@ With the plugin, each job is one command; put your own case after it in plain wo
 | `/proea:desk XAUUSD, FTMO 200K, London, 1% risk, $5 stop` | Pre-trade desk check for an FTMO trade | [run](examples/pre-trade-desk.md) |
 | `/proea:pine NinjaScript, code below` | Convert an MT4 indicator to Pine Script and check it | [run](examples/mt4-to-pine-check.md) |
 | `/proea:backtest RSI(2) under 10 above the 200-day average, exit over 70, spy.csv` | Backtest trading rules on a price file, then stress the result | [run](examples/backtest-my-rules.md) |
+| `/proea:account Lucid 50K: +300, -450, +620 since Monday, 120 a stop` | What each prop account can still lose today | [run](examples/prop-account-status.md) |
+| `/proea:autopsy Apex 50K EOD, trades.csv` | The day and the rule that ended a prop account | [run](examples/failed-prop-challenge-review.md) |
+| `/proea:firms a trade copier and a bot, futures` | Prop firms by what they allow | [run](examples/prop-firms-by-what-they-allow.md) |
+| `/proea:mt5 FundedNext 100K Stellar 2-Step, began 1 December, 400 a stop` | Check an MT5 or cTrader prop account against its rules | [run](examples/mt5-ctrader-prop-account-check.md) |
+| `/proea:orb ES, 30 minutes` | How often the opening range breakout and the gap fill work | [run](examples/opening-range-gap-stats.md) |
 
-Without the plugin, the same nine are the server's prompts (your client's prompt or `/` menu). Or ask in plain words, starting with "Using ProEA":
+Without the plugin, the same 14 are the server's prompts (your client's prompt or `/` menu). Or ask in plain words, starting with "Using ProEA":
 
 - **Where the day's high and low form, by ICT killzone** — https://proea.app/agent-killzones
 
@@ -103,6 +108,21 @@ Without the plugin, the same nine are the server's prompts (your client's prompt
 - **Backtest trading rules on a price file, then stress the result** — https://proea.app/agent-backtest
 
   > Using ProEA, backtest these rules on the price file I attached: go long when RSI(2) is under 10 and the close is above the 200-day average, exit when RSI(2) is over 70 or after 15 bars, stop 5% below the fill, 0.05% fees. Keep the last 30% of bars out of sample, show me both parts and the fill rules, tell me where the last close sits against its averages, then run the backtest's win rate and its average win over its average loss through a Monte Carlo of the next 100 trades, risking 1% a trade. Send the file's bars as they are; don't type prices.
+- **What each prop account can still lose today** — https://proea.app/agent-account
+
+  > Using ProEA, read my prop accounts this morning, Friday 4 December 2026, from their daily results since Monday 30 November. Apex 50K EOD evaluation: +420, -310, +615, -900. Topstep 50K Combine: +800, +650, -400, +900. FTMO 100K 2-Step, phase 1: +1,200, -2,300, +900, -1,800. For each account: what can I lose today, what is still needed to pass, and how many full stops of $150 fit in today's room ($400 on the FTMO account)?
+- **The day and the rule that ended a prop account** — https://proea.app/agent-autopsy
+
+  > Using ProEA, my Topstep 50K Combine failed. The account's trade export is ./trades.csv (in a chat app, attach it or paste its text in place of the path). Read it against the Combine's rules and tell me the day and the rule that ended it, which trade of that day reached the line, and what each day before it closed at.
+- **Prop firms by what they allow** — https://proea.app/agent-firms
+
+  > Using ProEA, which prop firms allow an expert adviser running on a VPS? I trade forex and gold on MT5. Group them by what their own pages say, tell me the conditions each one attaches, and give the date each rule was read.
+- **Check an MT5 or cTrader prop account against its rules** — https://proea.app/agent-mt5
+
+  > Using ProEA, check my FTMO 100K 2-Step, phase 1. Read this account's closed deals since the challenge began with my trading platform's own tools (MetaTrader 5's get_trading_history_orders, or cTrader's trade history), add up each trading day's closed result (every deal's P&L with its commission and swap), and send those days to ProEA's prop_account_status. Tell me what I can lose today, what is still needed to pass, and how many full stops of $400 fit in today's room.
+- **How often the opening range breakout and the gap fill work** — https://proea.app/agent-orb
+
+  > Using ProEA, I trade the 15-minute opening range breakout on QQQ. How often did the first break reach 1R and 2R, how often did the other side break too, and does the weekday or the width of the range change it? Is the 30-minute range any better? Then how often does QQQ fill its opening gap in the same session, and how does the size of the gap change that? Say the number of sessions and the date measured with every figure, and which rows are too few to read.
 
 ## A real run
 
@@ -186,6 +206,8 @@ It prints the rules as the tool read them, the in-sample and out-of-sample resul
 | `trade_journal_stats` | Trade journal stats in R |
 | `risk_of_ruin` | Risk of ruin for a win rate, reward and risk per trade |
 | `monte_carlo_equity` | Monte Carlo equity paths for a win rate, reward and risk per trade |
+| `prop_account_status` | Prop account status from its own days |
+| `prop_firm_finder` | Prop firms by what they allow |
 
 ## Rules change: report one
 
