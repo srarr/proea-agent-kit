@@ -143,6 +143,14 @@ It prints the rules as the tool read them, the in-sample and out-of-sample resul
 
 | Tool | Answers |
 |---|---|
+| `prop_challenge_replay` | Prop challenge replay of a backtest's trades |
+| `prop_consistency_check` | Prop firm consistency rule on an account's trading days |
+| `prop_contract_limits` | Futures prop firm contract limits and loss lines |
+| `prop_news_window` | Prop firm news trading window |
+| `ftmo_rules` | What FTMO allows, by account stage |
+| `compare_prop_firms` | Prop firm payout and rule comparison |
+| `backtest_strategy` | Backtest a rule-based strategy on your own price bars |
+| `pine_script_check` | Pine Script repaint and v6 check |
 | `killzone_times` | ICT killzone times |
 | `forex_sessions` | Forex market sessions |
 | `forex_position_size` | Forex position size |
@@ -150,7 +158,6 @@ It prints the rules as the tool read them, the in-sample and out-of-sample resul
 | `futures_position_size` | Futures position size |
 | `crypto_fixed_risk_size` | Crypto futures fixed-risk position size |
 | `killzone_study` | Killzone study counts |
-| `compare_prop_firms` | Prop firm payout and rule comparison |
 | `prop_firm_rule_changes` | Prop firm rule change log |
 | `listing_pump_stats` | Crypto listing pump and retrace stats |
 | `token_unlock_impact` | Token unlock price impact stats |
@@ -163,29 +170,22 @@ It prints the rules as the tool read them, the in-sample and out-of-sample resul
 | `market_seasonality_profile` | 10 to 15-year market seasonality profile |
 | `crypto_funding_arb_spreads` | Cross-exchange crypto perpetual funding spreads |
 | `dividend_recovery_days` | 5-year ex-dividend recovery days and tax drag |
-| `prop_contract_limits` | Futures prop firm contract limits and loss lines |
-| `prop_news_window` | Prop firm news trading window |
 | `prop_vps_ea_rules` | Prop firm VPS, VPN and EA rules |
 | `prop_copy_trading_rules` | Futures prop firm trade copier rules |
 | `prop_automation_rules` | Futures prop firm bot and automation rules |
-| `ftmo_rules` | What FTMO allows, by account stage |
 | `futures_market_hours` | CME futures market hours and holidays |
 | `futures_contract_specs` | Futures contract specs and move value |
 | `futures_margin` | Futures margin and notional value |
 | `futures_roll_calendar` | Futures roll and expiry calendar |
-| `pine_script_check` | Pine Script repaint and v6 check |
 | `pine_v6_convert` | Pine Script v5 to v6 converter |
 | `convert_to_pine` | Convert MQL4, MQL5, NinjaScript, thinkScript or cTrader code to Pine Script |
 | `pine_to_mql5_plan` | Pine Script to MQL5 port plan |
 | `pine_compiler_error` | Pine Script compiler error explained |
 | `tradingview_webhook_check` | TradingView webhook alert message check |
-| `backtest_strategy` | Backtest a rule-based strategy on your own price bars |
 | `technical_indicators` | Technical indicator values on your own price bars |
 | `trade_journal_stats` | Trade journal stats in R |
 | `risk_of_ruin` | Risk of ruin for a win rate, reward and risk per trade |
 | `monte_carlo_equity` | Monte Carlo equity paths for a win rate, reward and risk per trade |
-| `prop_challenge_replay` | Prop challenge replay of a backtest's trades |
-| `prop_consistency_check` | Prop firm consistency rule on an account's trading days |
 
 ## Rules change: report one
 

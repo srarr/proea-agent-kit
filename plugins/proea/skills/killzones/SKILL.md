@@ -1,6 +1,6 @@
 ---
 name: killzones
-description: "Which ICT killzone held the day's high and low most often on 5-minute candles (Bitcoin, Ether or gold), against each window's share of the day and a random walk's, with the number of days counted."
+description: "Which ICT killzone held the day's high and low most often on 5-minute candles (Bitcoin, Ether or gold), against each window's share of the day and a random walk's, with the number of days counted. Use when someone asks whether ICT killzones hold the day's high or low, how often the high or low forms in the London or New York killzone, or wants killzone statistics for gold, Bitcoin or Ether."
 argument-hint: "[ETHUSDT or XAUUSD]"
 disable-model-invocation: true
 ---

@@ -1,6 +1,6 @@
 ---
 name: pine
-description: "An MQL4 (or MQL5, NinjaScript, thinkScript or cTrader) indicator or strategy translated to Pine Script v6, the lines left to finish by hand, and a repaint and v6 check of the result, with where to compile it."
+description: "An MQL4 (or MQL5, NinjaScript, thinkScript or cTrader) indicator or strategy translated to Pine Script v6, the lines left to finish by hand, and a repaint and v6 check of the result, with where to compile it. Use when someone wants an MT4 or MT5 indicator or EA, a NinjaScript, a thinkScript or a cTrader script converted to TradingView Pine Script, or asks whether the converted script repaints."
 argument-hint: "[language if not MQL4, then the code]"
 disable-model-invocation: true
 ---
