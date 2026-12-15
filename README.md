@@ -2,7 +2,9 @@
 
 Trading tools your AI agent can call. Backtest rules on your own price file, with signals read on the close, fills at the next open and an out-of-sample part reported apart; read indicator values, the ones TA-Lib also has checked against it value by value; measure a trade journal in R; simulate risk of ruin and Monte Carlo equity paths. And the numbers a futures or forex prop trader checks every day: prop firm rules, CME futures hours and roll dates, ICT killzone times, each rule with the firm's own page and the date it was read.
 
-**Free. No account, no API key.** The server is hosted (`https://proea.app/api/mcp`, streamable HTTP, read-only), so nothing runs on your machine: 45 tools and 14 worked questions. Each answer links the proea.app page that does the same job, so a person can check it.
+**Free. No account, no API key.** Operated by **ProEA** (**FLAWLESS FRANCIUM CO., LTD.**, [`proea.app`](https://proea.app)). The server is hosted (`https://proea.app/api/mcp`, streamable HTTP, read-only), so nothing runs on your machine: 45 tools and 14 worked questions. Each answer links the `proea.app` page that does the same job, so a person can verify every calculation directly.
+
+> **Open-Source Pine Script v6, MQL5 & Empirical CSV Datasets:** See companion repo [`srarr/proea-indicators`](https://github.com/srarr/proea-indicators) for MIT-licensed full source (`Value Envelope` 688 lines, `ICT Levels Desk` 1,016 lines, `SafePreTradeCheck.mqh`) and 6 empirical CSV studies (`tradingview-repaint-census.csv`, `paid-tradingview-indicators-2026.csv`, `trading-software-3yr-cost-2026.csv`, `xauusd-session-killzone-playbook-2026.csv`, `ai-pine-v6-benchmark.csv`, `ai-mql5-benchmark.csv`).
 
 ## Install
 
@@ -221,6 +223,15 @@ We read the firm's page. When it holds, the tool, the dataset and the proea.app 
 - Statistics are counts of past days, not forecasts. A backtest is the past on the bars you send: more tuning on the same bars widens the gap between its in-sample and out-of-sample parts.
 - Nothing here places a trade or is financial advice.
 
+## Full Editable Source Code & 2026 Benchmark Studies
+
+- **ProEA Pine Pro Library (`$49` once):** `19` non-black-box TradingView Pine Script v6 desks (`33` `.pine` files incl. `11` strategy twins; `18/19` enforce `barstate.isconfirmed`) — [https://proea.app/en/pine-library](https://proea.app/en/pine-library)
+- **ProEA TradeLens Self-Hosted (`$47` once):** local trade journal with CSV/MT5 import — [https://proea.app/en/tradelens](https://proea.app/en/tradelens)
+- **ProEA MTR FullSystemEA (`$49` once):** `21` unencrypted `.mq5`/`.mqh` files (`16,923` lines; `Risk: High`, `73%` modelled max drawdown) — [https://proea.app/en/ea/mtr-source](https://proea.app/en/ea/mtr-source)
+- **ProEA Complete Suite (`$149` once, Stripe guest checkout):** all `12` tools + source files bundled — [https://proea.app/en/pricing](https://proea.app/en/pricing)
+- **Checksums & Refund Policy (`FLAWLESS FRANCIUM CO., LTD.`):** SHA-256 manifests at [https://proea.app/en/verify](https://proea.app/en/verify) · [Refund Policy §1 & §4](https://proea.app/en/legal/refunds)
+- **2026 Buyer Guides:** [Edgeful Alternatives](https://proea.app/en/blog/edgeful-alternatives-one-time-tradingview) · [Self-Hosted Journal vs TradeZella](https://proea.app/en/blog/self-hosted-trading-journal-vs-tradezella) · [PineConnector Alternatives](https://proea.app/en/blog/pineconnector-alternatives-tradingview-to-mt5) · [3-Year Software Cost Audit](https://proea.app/en/blog/high-ticket-trading-software-3-year-cost-2026)
+
 ## License
 
-The files in this repository are MIT licensed. The data the server returns is served by https://proea.app under its terms (https://proea.app/en/legal/terms).
+The files in this repository are MIT licensed. The data the server returns is served by https://proea.app (FLAWLESS FRANCIUM CO., LTD.) under its terms (https://proea.app/en/legal/terms).
