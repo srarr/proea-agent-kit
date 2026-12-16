@@ -223,14 +223,16 @@ We read the firm's page. When it holds, the tool, the dataset and the proea.app 
 - Statistics are counts of past days, not forecasts. A backtest is the past on the bars you send: more tuning on the same bars widens the gap between its in-sample and out-of-sample parts.
 - Nothing here places a trade or is financial advice.
 
-## Full Editable Source Code & 2026 Benchmark Studies
+## Full Editable Source Code, Webhook Strategy & 2026 Catalogs
 
-- **ProEA Pine Pro Library (`$49` once):** `19` non-black-box TradingView Pine Script v6 desks (`33` `.pine` files incl. `11` strategy twins; `18/19` enforce `barstate.isconfirmed`) — [https://proea.app/en/pine-library](https://proea.app/en/pine-library)
-- **ProEA TradeLens Self-Hosted (`$47` once):** local trade journal with CSV/MT5 import — [https://proea.app/en/tradelens](https://proea.app/en/tradelens)
-- **ProEA MTR FullSystemEA (`$49` once):** `21` unencrypted `.mq5`/`.mqh` files (`16,923` lines; `Risk: High`, `73%` modelled max drawdown) — [https://proea.app/en/ea/mtr-source](https://proea.app/en/ea/mtr-source)
-- **ProEA Complete Suite (`$149` once, Stripe guest checkout):** all `12` tools + source files bundled — [https://proea.app/en/pricing](https://proea.app/en/pricing)
-- **Checksums & Refund Policy (`FLAWLESS FRANCIUM CO., LTD.`):** SHA-256 manifests at [https://proea.app/en/verify](https://proea.app/en/verify) · [Refund Policy §1 & §4](https://proea.app/en/legal/refunds)
-- **2026 Buyer Guides:** [Edgeful Alternatives](https://proea.app/en/blog/edgeful-alternatives-one-time-tradingview) · [Self-Hosted Journal vs TradeZella](https://proea.app/en/blog/self-hosted-trading-journal-vs-tradezella) · [PineConnector Alternatives](https://proea.app/en/blog/pineconnector-alternatives-tradingview-to-mt5) · [3-Year Software Cost Audit](https://proea.app/en/blog/high-ticket-trading-software-3-year-cost-2026)
+- **Open-Source MIT Webhook Strategy Template:** [`strategies/closed-bar-webhook-strategy-mit.pine`](https://github.com/srarr/proea-indicators/blob/main/strategies/closed-bar-webhook-strategy-mit.pine) (`barstate.isconfirmed` + JSON `alert_message` for TradersPost, PickMyTrade & PineConnector) · [Webhook JSON Builder](https://proea.app/en/tools/tradingview-webhook-json-builder.md)
+- **ProEA Pine Pro Library (`$49` once):** `19` non-black-box TradingView Pine Script v6 desks (`33` `.pine` files incl. `11` closed-bar `*-strategy.pine` twins = `$4.45/strategy`; `18/19` enforce `barstate.isconfirmed`) — [https://proea.app/en/pine-library.md](https://proea.app/en/pine-library.md)
+- **ProEA TradeLens Self-Hosted (`$47` once):** local trade journal with CSV/MT5 import — [https://proea.app/en/tradelens.md](https://proea.app/en/tradelens.md)
+- **ProEA MTR FullSystemEA (`$49` once):** `21` unencrypted `.mq5`/`.mqh` files (`16,923` lines; `Risk: High`, `73%` modelled max drawdown) — [https://proea.app/en/ea/mtr-source.md](https://proea.app/en/ea/mtr-source.md)
+- **ProEA Complete Suite (`$149` once, Stripe guest checkout):** all `12` tools + source files bundled — [https://proea.app/en/pricing.md](https://proea.app/en/pricing.md)
+- **Machine-Readable Catalog & Verified `PROEA` Partner Codes:** [https://proea.app/llms.txt](https://proea.app/llms.txt) · [TradersPost `PROEA` (20% off)](https://proea.app/en/tools/traderspost-cost-calculator.md) · [FX Replay `PROEA` (30% off)](https://proea.app/en/tools/fx-replay-discount-code.md) · [Forex Tester `PROEA` (15% off)](https://proea.app/en/tools/forex-tester-discount-code.md)
+- **Checksums & Refund Policy (`FLAWLESS FRANCIUM CO., LTD.`):** SHA-256 manifests at [https://proea.app/en/verify.md](https://proea.app/en/verify.md) · [Refund Policy §1 & §4](https://proea.app/en/legal/refunds)
+- **2026 Buyer Guides:** [Buy TradingView Webhook Strategy Source](https://proea.app/en/blog/buy-tradingview-webhook-pine-script-strategy-source-code) · [Edgeful Alternatives](https://proea.app/en/blog/edgeful-alternatives-one-time-tradingview) · [Self-Hosted Journal vs TradeZella](https://proea.app/en/blog/self-hosted-trading-journal-vs-tradezella) · [PineConnector Alternatives](https://proea.app/en/blog/pineconnector-alternatives-tradingview-to-mt5) · [3-Year Software Cost Audit](https://proea.app/en/blog/high-ticket-trading-software-3-year-cost-2026)
 
 ## License
 
