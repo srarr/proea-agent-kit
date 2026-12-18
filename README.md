@@ -1,14 +1,14 @@
 # ProEA trading tools for AI agents
 
-Trading tools your AI agent can call. Backtest rules on your own price file, with signals read on the close, fills at the next open and an out-of-sample part reported apart; read indicator values, the ones TA-Lib also has checked against it value by value; measure a trade journal in R; simulate risk of ruin and Monte Carlo equity paths. And the numbers a futures or forex prop trader checks every day: prop firm rules, CME futures hours and roll dates, ICT killzone times, each rule with the firm's own page and the date it was read.
+Trading tools your AI agent can call. Backtest rules on your own price file, with signals read on the close, fills at the next open and an out-of-sample part reported apart; read indicator values, the ones TA-Lib also has checked against it value by value; measure a trade journal in R; simulate risk of ruin and Monte Carlo equity paths. And the numbers a futures or forex prop trader checks every day: prop firm rules, CME futures hours and roll dates, ICT killzone times, most firm rules with the firm's own page and the date it was read.
 
-**Free, with no API key. Without an account, one network gets 10 tool calls in any 24 hours.** Operated by **ProEA** (**FLAWLESS FRANCIUM CO., LTD.**, [`proea.app`](https://proea.app)), which sells TradingView indicators as full Pine Script v6 source: [Pine Pro Library](https://proea.app/en/pine-library), 19 desks, $49 once ([how it compares with LuxAlgo](https://proea.app/en/alternatives/luxalgo)). This repository is its free MCP server kit. The server is hosted (`https://proea.app/api/mcp`, streamable HTTP, read-only), so nothing runs on your machine: 46 tools and 14 worked questions. Each answer links the `proea.app` page that does the same job, so a person can verify every calculation directly.
+**Free without an account or an API key: 10 tool calls in 24 hours for one network.** Operated by **ProEA** (**FLAWLESS FRANCIUM CO., LTD.**, [`proea.app`](https://proea.app)), which sells TradingView indicators as full Pine Script v6 source: [Pine Pro Library](https://proea.app/en/pine-library), 19 desks, $49 once ([how it compares with LuxAlgo](https://proea.app/en/alternatives/luxalgo)). This repository is its free MCP server kit. The server is hosted (`https://proea.app/api/mcp`, streamable HTTP, read-only), so nothing runs on your machine: 46 tools and 15 worked questions. Each answer links the proea.app page that does the same job, so a person can check it.
 
 > **Open-Source Pine Script v6, MQL5 & Empirical CSV Datasets:** See companion repo [`srarr/proea-indicators`](https://github.com/srarr/proea-indicators) for MIT-licensed full source (`Value Envelope` 688 lines, `ICT Levels Desk` 1,203 lines, `SafePreTradeCheck.mqh`), the [ICT Killzones & Levels](https://github.com/srarr/proea-indicators/tree/main/indicators/ict-killzones-levels) script published on TradingView (MPL-2.0), and 6 empirical CSV studies (`tradingview-repaint-census.csv`, `paid-tradingview-indicators-2026.csv`, `trading-software-3yr-cost-2026.csv`, `xauusd-session-killzone-playbook-2026.csv`, `ai-pine-v6-benchmark.csv`, `ai-mql5-benchmark.csv`).
 
 ## Install
 
-**Claude Code, as a plugin** (the server, the guide and the 14 commands below):
+**Claude Code, as a plugin** (the server, the guide and the 15 commands below):
 
 ```bash
 /plugin marketplace add srarr/proea-agent-kit
@@ -52,7 +52,7 @@ gemini extensions install https://github.com/srarr/proea-agent-kit
 }
 ```
 
-**claude.ai or ChatGPT:** add a custom connector with the URL `https://proea.app/api/mcp`.
+**claude.ai or ChatGPT:** add `https://proea.app/api/agent/mcp` as a custom connector and sign in to ProEA when it asks. These apps call from their own cloud, where the 10 calls without an account are shared with everyone else who uses ProEA there, so they take the address that runs on your ProEA account (https://proea.app/en/mcp/signed-in).
 
 **Another app:** each app's own button, command or steps are at https://proea.app/en/connect.
 
@@ -75,13 +75,14 @@ With the plugin, each job is one command; put your own case after it in plain wo
 | `/proea:desk XAUUSD, FTMO 200K, London, 1% risk, $5 stop` | Pre-trade desk check for an FTMO trade | [run](examples/pre-trade-desk.md) |
 | `/proea:pine NinjaScript, code below` | Convert an MT4 indicator to Pine Script and check it | [run](examples/mt4-to-pine-check.md) |
 | `/proea:backtest RSI(2) under 10 above the 200-day average, exit over 70, spy.csv` | Backtest trading rules on a price file, then stress the result | [run](examples/backtest-my-rules.md) |
+| `/proea:ea FundedNext 2-step, code below` | Check an MT5 Expert Advisor before a prop challenge | [run](examples/mt5-ea-prop-check.md) |
 | `/proea:account Lucid 50K: +300, -450, +620 since Monday, 120 a stop` | What each prop account can still lose today | [run](examples/prop-account-status.md) |
 | `/proea:autopsy Apex 50K EOD, trades.csv` | The day and the rule that ended a prop account | [run](examples/failed-prop-challenge-review.md) |
 | `/proea:firms a trade copier and a bot, futures` | Prop firms by what they allow | [run](examples/prop-firms-by-what-they-allow.md) |
 | `/proea:mt5 FundedNext 100K Stellar 2-Step, began 1 December, 400 a stop` | Check an MT5 or cTrader prop account against its rules | [run](examples/mt5-ctrader-prop-account-check.md) |
 | `/proea:orb ES, 30 minutes` | How often the opening range breakout and the gap fill work | [run](examples/opening-range-gap-stats.md) |
 
-Without the plugin, the same 14 are the server's prompts (your client's prompt or `/` menu). Or ask in plain words, starting with "Using ProEA":
+Without the plugin, the same 15 are the server's prompts (your client's prompt or `/` menu). Or ask in plain words, starting with "Using ProEA":
 
 - **Where the day's high and low form, by ICT killzone** — https://proea.app/agent-killzones
 
@@ -91,10 +92,10 @@ Without the plugin, the same 14 are the server's prompts (your client's prompt o
   > Using ProEA, compare prop firm payouts for a 100k futures account where I made $4,200 this cycle and my best day was $1,900. Which firms would pay out, and what blocks the others?
 - **Plan a futures prop trading day** — https://proea.app/agent-day
 
-  > Using ProEA, plan my futures prop day: I trade NQ on a Topstep 50K Express Funded Account from Bangkok with a 20-point stop. Is the market open and when does that change, when must I be flat, how many contracts fit under my loss limits, what are 20 points worth, and is a roll coming up?
+  > Using ProEA, plan my futures prop day: I trade NQ on a Topstep 50K Express Funded Account from Bangkok with a 20-point stop. Is the market open and when does that change, when must I be flat, how many contracts fit under my loss limits on the terms Topstep's own pages state today, what are 20 points worth, and is a roll coming up?
 - **Contract caps at every futures prop firm** — https://proea.app/agent-limits
 
-  > Using ProEA, for a 50K futures prop account and a 20-point NQ stop, how many NQ or MNQ contracts fit under the loss limits at each firm ProEA tracks? One row per firm: today's cap, what holds the size down, the loss at the stop, and the date the rules were read.
+  > Using ProEA, for a 50K futures prop account and a 20-point NQ stop, how many NQ or MNQ contracts fit under the loss limits at each firm ProEA tracks, on the terms each firm's own pages state today? One row per firm: today's cap, what holds the size down, the loss at the stop, and the date the rules were read.
 - **Which futures prop firms allow bots** — https://proea.app/agent-bots
 
   > Using ProEA, which futures prop firms let a TradingView alert or a bot trade the account? For each one that does, check its trade copier rules and whether it allows a VPS, and quote the firm's own words with the date they were read.
@@ -103,13 +104,16 @@ Without the plugin, the same 14 are the server's prompts (your client's prompt o
   > Using ProEA, I trade XAUUSD on an FTMO account. Did any of these trades fill inside FTMO's news window: 2026-12-04 13:29 UTC, 2026-12-04 13:45 UTC and 2026-12-03 15:00 UTC? Name the release behind any that did, and quote the rule.
 - **Pre-trade desk check for an FTMO trade** — https://proea.app/agent-desk
 
-  > Using ProEA, run a pre-trade desk check for XAUUSD on a funded FTMO 100K account (Standard) from Bangkok, risking 0.5% with an $8 stop per ounce. Session desk: am I in a killzone now, and when is the next one? News desk: is FTMO's news window in force, and when is the next one? Stats desk: which killzone held gold's daily high and low most often? Risk desk: how many lots fit? Rules desk: may I hold overnight and over the weekend? Then write the desk memo: go, wait or stand aside, and why, without calling a direction.
+  > Using ProEA, run a pre-trade desk check for XAUUSD on a funded FTMO 100K account (Standard) from Bangkok, risking 0.5% with an $8 stop per ounce. Session desk: am I in a killzone now, and when is the next one? News desk: is FTMO's news window in force, and when is the next one? Stats desk: which killzone held gold's daily high and low most often? Risk desk: how many lots fit? Rules desk: may I hold overnight and over the weekend? Then put the five desks' answers in one memo, each with its date.
 - **Convert an MT4 indicator to Pine Script and check it** — https://proea.app/agent-pine
 
   > Using ProEA, convert the MQL4 indicator below to Pine Script v6, then check the Pine for repaint risks and anything v6 rejects. List the lines I have to finish by hand, and tell me where to compile it. (Paste your .mq4 code below this line.)
 - **Backtest trading rules on a price file, then stress the result** — https://proea.app/agent-backtest
 
   > Using ProEA, backtest these rules on the price file I attached: go long when RSI(2) is under 10 and the close is above the 200-day average, exit when RSI(2) is over 70 or after 15 bars, stop 5% below the fill, 0.05% fees. Keep the last 30% of bars out of sample, show me both parts and the fill rules, tell me where the last close sits against its averages, then run the backtest's win rate and its average win over its average loss through a Monte Carlo of the next 100 trades, risking 1% a trade. Send the file's bars as they are; don't type prices.
+- **Check an MT5 Expert Advisor before a prop challenge** — https://proea.app/agent-ea
+
+  > Using ProEA, check the MQL5 Expert Advisor below before I run it on an FTMO Challenge. Tell me what a trade server would reject, what is left over from MQL4, and what the code does that prop firms write rules about. Then quote FTMO's own rule on each of those, with the date it was read. (Paste your .mq5 code below this line.)
 - **What each prop account can still lose today** — https://proea.app/agent-account
 
   > Using ProEA, read my prop accounts this morning, Friday 4 December 2026, from their daily results since Monday 30 November. Apex 50K EOD evaluation: +420, -310, +615, -900. Topstep 50K Combine: +800, +650, -400, +900. FTMO 100K 2-Step, phase 1: +1,200, -2,300, +900, -1,800. For each account: what can I lose today, what is still needed to pass, and how many full stops of $150 fit in today's room ($400 on the FTMO account)?
@@ -128,11 +132,11 @@ Without the plugin, the same 14 are the server's prompts (your client's prompt o
 
 ## A real run
 
-Using ProEA, plan my futures prop day: I trade NQ on a Topstep 50K Express Funded Account from Bangkok with a 20-point stop. Is the market open and when does that change, when must I be flat, how many contracts fit under my loss limits, what are 20 points worth, and is a roll coming up?
+Using ProEA, plan my futures prop day: I trade NQ on a Topstep 50K Express Funded Account from Bangkok with a 20-point stop. Is the market open and when does that change, when must I be flat, how many contracts fit under my loss limits on the terms Topstep's own pages state today, what are 20 points worth, and is a roll coming up?
 
 - `futures_market_hours`: Equity index: open now; closed from 2026-12-05 05:00 Bangkok. Topstep: flat by 15:10 America/Chicago (2026-12-05 04:10 Bangkok). Next holiday: Christmas Eve (2026-12-24). Hours checked 2026-10-25.
-- `prop_contract_limits`: Topstep, Express Funded Account (XFA): no size yet. 6 of the firm's pages to read, each with its edit date (ProEA last read them 2026-11-26); one prints its terms only in a picture. The checklist names the terms to send back in the second call.
-- `prop_contract_limits`: Topstep, Express Funded Account (XFA), on its pages' terms as read 2026-12-07: cap today 2 NQ or 20 MNQ; fits 2 NQ or 20 MNQ, held down by today's contract cap; loss at the stop $800. Against ProEA's reading of 2026-11-26: no term differs.
+- `prop_contract_limits`: Topstep, Express Funded Account (XFA), on ProEA's reading of 2026-12-09: cap today 2 NQ or 20 MNQ; fits 2 NQ or 20 MNQ, held down by today's contract cap; loss at the stop $800. 6 of the firm's pages listed to confirm it, each with its edit date; one prints its terms only in a picture. The checklist names the terms to send back in the second call.
+- `prop_contract_limits`: Topstep, Express Funded Account (XFA), on its pages' terms as read 2026-12-07: cap today 2 NQ or 20 MNQ; fits 2 NQ or 20 MNQ, held down by today's contract cap; loss at the stop $800. Against ProEA's reading of 2026-12-09: no term differs.
 - `futures_contract_specs`: 20 points is 80 ticks: $400 per NQ contract (tick 0.25 = $5). Specs read 2026-10-25.
 - `futures_roll_calendar`: Front NQZ26: roll Mon 14 Dec 2026, last trading day Fri 18 Dec 2026; then NQH27.
 

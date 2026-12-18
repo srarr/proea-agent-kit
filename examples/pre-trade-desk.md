@@ -2,7 +2,7 @@
 
 Run on 2026-12-04 14:00 UTC, by the same code the server runs. Ask it now and the answers follow today's clock and the rules as last read.
 
-**Asked:** Using ProEA, run a pre-trade desk check for XAUUSD on a funded FTMO 100K account (Standard) from Bangkok, risking 0.5% with an $8 stop per ounce. Session desk: am I in a killzone now, and when is the next one? News desk: is FTMO's news window in force, and when is the next one? Stats desk: which killzone held gold's daily high and low most often? Risk desk: how many lots fit? Rules desk: may I hold overnight and over the weekend? Then write the desk memo: go, wait or stand aside, and why, without calling a direction.
+**Asked:** Using ProEA, run a pre-trade desk check for XAUUSD on a funded FTMO 100K account (Standard) from Bangkok, risking 0.5% with an $8 stop per ounce. Session desk: am I in a killzone now, and when is the next one? News desk: is FTMO's news window in force, and when is the next one? Stats desk: which killzone held gold's daily high and low most often? Risk desk: how many lots fit? Rules desk: may I hold overnight and over the weekend? Then put the five desks' answers in one memo, each with its date.
 
 **In Claude Code with the plugin:** `/proea:desk XAUUSD, FTMO 200K, London, 1% risk, $5 stop` asks the same with your own case.
 
@@ -15,6 +15,6 @@ Run on 2026-12-04 14:00 UTC, by the same code the server runs. Ask it now and th
 | 5 | `ftmo_rules` | `{"practice":"overnight","stage":"standard"}` | Can I hold trades overnight on FTMO? Allowed, with limits. FTMO: "FTMO restricts holding positions through market breaks longer than 2 hours for all accounts, excluding the exceptions mentioned below." Read 2026-11-22. |
 | 6 | `ftmo_rules` | `{"practice":"weekend-hold","stage":"standard"}` | Can I hold trades over the weekend on FTMO? Not allowed. FTMO: "FTMO restricts holding positions through market breaks longer than 2 hours for all accounts, excluding the exceptions mentioned below. You must close all open positions before the break begins." Read 2026-11-22. |
 
-Six calls, each a computed answer with its date. The agent writes the memo from them (go, wait or stand aside) and calls no direction.
+Six calls, each a computed answer with its date. The agent puts the five desks' answers in one memo, each with its date, and calls no direction.
 
 The page: https://proea.app/en/agents/pre-trade-desk
