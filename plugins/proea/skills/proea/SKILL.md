@@ -16,7 +16,7 @@ Take the first case that holds.
 
 ## Set up
 
-The free server needs no account (45 tools, no price, nothing stored):
+The free server needs no account (46 tools, no price, nothing stored):
 
 ```bash
 claude mcp add --transport http --scope user proea-free https://proea.app/api/mcp
@@ -69,6 +69,7 @@ curl -fsSL https://proea.app/install.sh | sh
 | `pine_v6_convert` | Pine Script v5 to v6 converter | free |
 | `convert_to_pine` | Convert MQL4, MQL5, NinjaScript, thinkScript or cTrader code to Pine Script | free |
 | `pine_to_mql5_plan` | Pine Script to MQL5 port plan | free |
+| `mql5_ea_check` | MQL5 Expert Advisor source check | free |
 | `pine_compiler_error` | Pine Script compiler error explained | free |
 | `tradingview_webhook_check` | TradingView webhook alert message check | free |
 | `technical_indicators` | Technical indicator values on your own price bars | free |
