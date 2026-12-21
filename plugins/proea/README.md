@@ -1,6 +1,6 @@
 # ProEA trading tools
 
-Trading tools for Claude: 46 read-only tools on ProEA's hosted MCP server, a guide skill, and 15 worked questions as commands. No account and no API key: the server answers 10 tool calls in 24 hours for one network.
+Trading tools for Claude: 46 read-only tools on ProEA's hosted MCP server, a guide skill, and 16 worked questions as commands. No account and no API key: the server answers 10 tool calls in 24 hours for one network.
 
 ## Install
 
@@ -12,7 +12,7 @@ In Claude Code (2.1.275 or later), one step:
 
 ## What Claude can do with it
 
-- Backtest rules on a price file you provide, with the out-of-sample part reported apart, and read indicator values on the same bars.
+- Backtest rules on a price file you provide, with the out-of-sample part reported apart, run them again without each entry filter to see which one does the work, and read indicator values on the same bars.
 - Replay a backtest's closed trades against a prop challenge's rules, check a payout's consistency rule, and look up a prop firm's rules with their source and the date they were read.
 - Measure a trade journal in R, and simulate risk of ruin and Monte Carlo paths.
 - Give CME futures hours, contract specs and roll dates, ICT killzone and session times in your time zone, and a position size for a named instrument.
@@ -29,6 +29,7 @@ In Claude Code (2.1.275 or later), one step:
 - `/proea:desk`: Pre-trade desk check for an FTMO trade
 - `/proea:pine`: Convert an MT4 indicator to Pine Script and check it
 - `/proea:backtest`: Backtest trading rules on a price file, then stress the result
+- `/proea:stack`: Which indicator in a trading bot does the work
 - `/proea:ea`: Check an MT5 Expert Advisor before a prop challenge
 - `/proea:account`: What each prop account can still lose today
 - `/proea:autopsy`: The day and the rule that ended a prop account

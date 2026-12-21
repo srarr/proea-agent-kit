@@ -1,16 +1,51 @@
 # ProEA trading tools for AI agents
 
-Trading tools your AI agent can call. Backtest rules on your own price file, with signals read on the close, fills at the next open and an out-of-sample part reported apart; read indicator values, the ones TA-Lib also has checked against it value by value; measure a trade journal in R; simulate risk of ruin and Monte Carlo equity paths. And the numbers a futures or forex prop trader checks every day: prop firm rules, CME futures hours and roll dates, ICT killzone times, most firm rules with the firm's own page and the date it was read.
+**Ask your AI which indicator in your trading bot does the work: one call backtests the stack on your own price file, then again without each filter, from the same first bar, out of sample, after fees.**
 
-**Free without an account or an API key: 10 tool calls in 24 hours for one network.** Operated by **ProEA** (**FLAWLESS FRANCIUM CO., LTD.**, [`proea.app`](https://proea.app/?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=intro)), which sells TradingView indicators as full Pine Script v6 source: [Pine Pro Library](https://proea.app/en/pine-library?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=intro), 19 desks, $49 once ([how it compares with LuxAlgo](https://proea.app/en/alternatives/luxalgo?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=intro)). This repository is its free MCP server kit. The server is hosted (`https://proea.app/api/mcp`, streamable HTTP, read-only), so nothing runs on your machine: 46 tools and 15 worked questions. Each answer links the proea.app page that does the same job, so a person can check it.
+The engine is checked against outside code: its indicators against TA-Lib's, value by value, wherever TA-Lib has the same one; its trades against backtesting.py's on three rule sets; McGinley Dynamic, which TA-Lib lacks, against an independent implementation of its formula.
 
-Free Pine Script v6 indicators from the same team: [srarr/proea-indicators](https://github.com/srarr/proea-indicators): Fractal Model, ICT killzones, IFVG, order blocks and FVG, gold sweeps, prop drawdown lines.
+**Free without an account or an API key: 10 tool calls in 24 hours for one network.** The server is hosted (`https://proea.app/api/mcp`, streamable HTTP, read-only), so nothing runs on your machine: 46 tools and 16 worked questions. Each answer links the proea.app page that does the same job, so a person can check it. Operated by **ProEA** (**FLAWLESS FRANCIUM CO., LTD.**, [`proea.app`](https://proea.app/?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=intro)); this repository is its free MCP server kit.
 
-> **Open-Source Pine Script v6, MQL5 & Empirical CSV Datasets:** See companion repo [`srarr/proea-indicators`](https://github.com/srarr/proea-indicators) for MIT-licensed full source (`Value Envelope` 688 lines, `ICT Levels Desk` 1,203 lines, `SafePreTradeCheck.mqh`), the [ICT Killzones & Levels](https://github.com/srarr/proea-indicators/blob/main/indicators/ict-killzones-levels/README.md) script published on TradingView (MPL-2.0), and 6 empirical CSV studies (`tradingview-repaint-census.csv`, `paid-tradingview-indicators-2026.csv`, `trading-software-3yr-cost-2026.csv`, `xauusd-session-killzone-playbook-2026.csv`, `ai-pine-v6-benchmark.csv`, `ai-mql5-benchmark.csv`).
+## Drop this repo into your AI
+
+Paste this into an agent that can run commands (Claude Code, Codex, Cursor, Gemini CLI), from the folder that holds your price file:
+
+```text
+Read https://github.com/srarr/proea-agent-kit and connect ProEA's free MCP server, https://proea.app/api/mcp.
+Backtest my trading bot's rules on my price file with backtest_strategy, remove_each true and the last 30% out of sample, sending the file's bytes, not retyped prices.
+Tell me which indicator filter does the work, which changed no trade, and each one's unique vetoes; say that a backtest is the past on these bars, not a forecast.
+```
+
+## Test your bot's indicator stack
+
+The one-liner below sends a five-role stack at its defaults; change any filter, the stop or the exit in `strategy` to match your bot:
+
+- **Baseline:** the close above McGinley Dynamic(14) for a long, below it for a short.
+- **Trend strength:** ADX(14) at 25 or more.
+- **Direction:** Supertrend(10, 3) pointing the trade's way.
+- **Momentum:** RSI(14) above 50 for a long, below it for a short.
+- **Volatility:** Bollinger band width(20, 2) above its own 20-bar average.
+- A stop 1.5 × ATR(14) from the fill, 1% of the account at risk a trade, the exit on a close beyond the opposite end of the last 20 bars' range, 0.1% fees and 0.05% slippage, and the last 30% of bars out of sample.
+
+In a terminal, Claude Code or Codex, from the price file's folder, with your file's name in place of `prices.csv`. jq puts the file into the request and curl sends it, so the bars never pass through the model or get retyped; about 3,000 daily bars fit one call:
+
+```bash
+jq -Rsc '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"backtest_strategy",arguments:{bars:.,strategy:{"side":"both","entry":{"all":[{"left":{"price":"close"},"op":">","right":{"ind":"mcginley","period":14}},{"left":{"ind":"adx","period":14},"op":">=","right":25},{"left":{"ind":"supertrend","period":10,"mult":3,"line":"direction"},"op":">","right":0},{"left":{"ind":"rsi","period":14},"op":">","right":50},{"left":{"ind":"bbw","period":20,"mult":2,"signal":20,"line":"ratio"},"op":">","right":1}]},"exit":{"any":[{"left":{"price":"close"},"op":"<","right":{"ind":"lowest","period":20,"offset":1}}]},"short_entry":{"all":[{"left":{"price":"close"},"op":"<","right":{"ind":"mcginley","period":14}},{"left":{"ind":"adx","period":14},"op":">=","right":25},{"left":{"ind":"supertrend","period":10,"mult":3,"line":"direction"},"op":"<","right":0},{"left":{"ind":"rsi","period":14},"op":"<","right":50},{"left":{"ind":"bbw","period":20,"mult":2,"signal":20,"line":"ratio"},"op":">","right":1}]},"short_exit":{"any":[{"left":{"price":"close"},"op":">","right":{"ind":"highest","period":20,"offset":1}}]},"stop":{"atr":1.5},"atr_period":14,"position_size":{"risk_percent":1},"fee_percent":0.1,"slippage_percent":0.05},out_of_sample_percent:30,remove_each:true}}}' 'prices.csv' |
+  curl -sS https://proea.app/api/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' --data-binary @- |
+  sed -n -e 's/^data: //' -e '/^{/p' |
+  jq 'if .result == null then (.error | if type == "object" then .message else . end) elif .result.isError then .result.content[0].text else (.result.content[0].text | fromjson | {data, warnings, rules_in_words, results, in_sample, out_of_sample, stack_test, conventions, page}) end'
+```
+
+The answer gives the bars it read, the rules in words, `stack_test.tested_from` (the first bar every run tests), and the full stack's results in sample and out of sample. Then one row per filter in `stack_test.without`: the trades without it and the change against the full stack, whether they are the very same trades, its unique vetoes (the bars on which that filter alone kept the entry shut), the gross win/loss ratio, the drawdown and the fees, in sample and out of sample. `stack_test.agreement` lists every pair of filters with the share of bars on which they agree (`same_share`) and Cohen's kappa: a kappa near 1 means two filters ask the same question. A backtest is the past on the bars you send, not a forecast: a filter that changed no trade on one file can still matter on another.
+
+- **Claude Code, with the plugin below:** `/proea:stack EMA(50) baseline in place of McGinley, ADX over 20, btc-4h.csv`, your bot's filters in plain words. [A worked run](examples/bot-stack-test.md) shows every call and its answer, on made-up bars, and says so.
+- **In a browser:** [proea.app/en/tools/bot-stack-test](https://proea.app/en/tools/bot-stack-test?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=bot_stack) runs the Bot Stack's own five roles (each one switchable, with a McGinley or EMA(14) baseline, at the stop, exit and risk above) on up to 10,000 bars without sending the file anywhere. Other filters, stops or exits need the call above, on fewer bars.
+- **In TradingView:** the free MIT [Bot Stack strategy](https://github.com/srarr/proea-indicators/tree/main/strategies/bot-stack) has one switch per role, the same defaults and a table of each role's unique vetoes. Its numbers won't match the engine's to the cent (slippage in ticks, sizing on the signal bar's close); its README lists each difference.
+- **To search many versions of a stack rather than test one:** the [Complete Suite](https://proea.app/en/pricing?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=bot_stack_suite#suite) includes Pine Evolution Lab, which searches strategy variants on your machine. Its price and contents are under [Free source and full desks](#free-source-and-full-desks).
 
 ## Install
 
-**Claude Code, as a plugin** (the server, the guide and the 15 commands below):
+**Claude Code, as a plugin** (the server, the guide and the 16 commands below):
 
 ```bash
 /plugin marketplace add srarr/proea-agent-kit
@@ -21,6 +56,19 @@ Free Pine Script v6 indicators from the same team: [srarr/proea-indicators](http
 
 ```bash
 claude mcp add --transport http --scope user proea-free https://proea.app/api/mcp
+```
+
+**Codex CLI:**
+
+```bash
+codex mcp add proea-free --url https://proea.app/api/mcp
+```
+
+or in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.proea-free]
+url = "https://proea.app/api/mcp"
 ```
 
 **Gemini CLI, as an extension** (the server):
@@ -60,7 +108,7 @@ gemini extensions install https://github.com/srarr/proea-agent-kit
 
 **Any other agent:** tell it
 
-> set up ProEA — https://proea.app/skill.md
+> set up ProEA — https://proea.app/skill.md?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=skill
 
 ## Ask it
 
@@ -77,6 +125,7 @@ With the plugin, each job is one command; put your own case after it in plain wo
 | `/proea:desk XAUUSD, FTMO 200K, London, 1% risk, $5 stop` | Pre-trade desk check for an FTMO trade | [run](examples/pre-trade-desk.md) |
 | `/proea:pine NinjaScript, code below` | Convert an MT4 indicator to Pine Script and check it | [run](examples/mt4-to-pine-check.md) |
 | `/proea:backtest RSI(2) under 10 above the 200-day average, exit over 70, spy.csv` | Backtest trading rules on a price file, then stress the result | [run](examples/backtest-my-rules.md) |
+| `/proea:stack EMA(50) baseline in place of McGinley, ADX over 20, btc-4h.csv` | Which indicator in a trading bot does the work | [run](examples/bot-stack-test.md) |
 | `/proea:ea FundedNext 2-step, code below` | Check an MT5 Expert Advisor before a prop challenge | [run](examples/mt5-ea-prop-check.md) |
 | `/proea:account Lucid 50K: +300, -450, +620 since Monday, 120 a stop` | What each prop account can still lose today | [run](examples/prop-account-status.md) |
 | `/proea:autopsy Apex 50K EOD, trades.csv` | The day and the rule that ended a prop account | [run](examples/failed-prop-challenge-review.md) |
@@ -84,7 +133,7 @@ With the plugin, each job is one command; put your own case after it in plain wo
 | `/proea:mt5 FundedNext 100K Stellar 2-Step, began 1 December, 400 a stop` | Check an MT5 or cTrader prop account against its rules | [run](examples/mt5-ctrader-prop-account-check.md) |
 | `/proea:orb ES, 30 minutes` | How often the opening range breakout and the gap fill work | [run](examples/opening-range-gap-stats.md) |
 
-Without the plugin, the same 15 are the server's prompts (your client's prompt or `/` menu). Or ask in plain words, starting with "Using ProEA":
+Without the plugin, the same 16 are the server's prompts (your client's prompt or `/` menu). Or ask in plain words, starting with "Using ProEA":
 
 - **Where the day's high and low form, by ICT killzone** — [proea.app/agent-killzones](https://proea.app/agent-killzones?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=agent-killzones)
 
@@ -113,6 +162,9 @@ Without the plugin, the same 15 are the server's prompts (your client's prompt o
 - **Backtest trading rules on a price file, then stress the result** — [proea.app/agent-backtest](https://proea.app/agent-backtest?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=agent-backtest)
 
   > Using ProEA, backtest these rules on the price file I attached: go long when RSI(2) is under 10 and the close is above the 200-day average, exit when RSI(2) is over 70 or after 15 bars, stop 5% below the fill, 0.05% fees. Keep the last 30% of bars out of sample, show me both parts and the fill rules, tell me where the last close sits against its averages, then run the backtest's win rate and its average win over its average loss through a Monte Carlo of the next 100 trades, risking 1% a trade. Send the file's bars as they are; don't type prices.
+- **Which indicator in a trading bot does the work** — [proea.app/agent-stack](https://proea.app/agent-stack?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=agent-stack)
+
+  > Using ProEA, find out which filter in my trading bot does the work, on the price file I attached. First tell me where the last close sits against McGinley Dynamic(14), and the last ADX(14), RSI(14) and Bollinger band width against its average. Then backtest the stack, long and short: the close above McGinley Dynamic(14) for a long and below it for a short, ADX(14) at 25 or more, Supertrend(10, 3) pointing the trade's way, RSI(14) above 50 for a long and below it for a short, and Bollinger band width(20, 2) above its 20-bar average; a stop 1.5 × ATR(14) from the fill, 1% of the account at risk a trade, and the exit on a close beyond the opposite end of the last 20 bars' range; 0.1% fees and 0.05% slippage; keep the last 30% of bars out of sample. Run it again without each filter in turn, from the same first bar, and tell me which filter changed no trade, which cut trades, and each one's unique vetoes, with the in-sample and out-of-sample results beside each. Then run the full stack's win rate and its average win over its average loss through a Monte Carlo of the next 100 trades, risking 1% a trade. Send the file's bars as they are; don't type prices.
 - **Check an MT5 Expert Advisor before a prop challenge** — [proea.app/agent-ea](https://proea.app/agent-ea?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=agent-ea)
 
   > Using ProEA, check the MQL5 Expert Advisor below before I run it on an FTMO Challenge. Tell me what a trade server would reject, what is left over from MQL4, and what the code does that prop firms write rules about. Then quote FTMO's own rule on each of those, with the date it was read. (Paste your .mq5 code below this line.)
@@ -232,13 +284,16 @@ We read the firm's page. When it holds, the tool, the dataset and the proea.app 
 
 ## Free source and full desks
 
+ProEA sells TradingView indicators as full Pine Script v6 source. What is free comes first.
+
+- **Open-Source MIT Bot Stack strategy:** [`strategies/bot-stack/bot-stack.pine`](https://github.com/srarr/proea-indicators/blob/main/strategies/bot-stack/bot-stack.pine), the stack above in TradingView, one switch per role, with a unique-veto table and webhook alerts for TradersPost, PickMyTrade and PineConnector.
 - **Open-Source MIT Webhook Strategy Template:** [`strategies/closed-bar-webhook-strategy-mit.pine`](https://github.com/srarr/proea-indicators/blob/main/strategies/closed-bar-webhook-strategy-mit.pine) (`barstate.isconfirmed` + JSON `alert_message` for TradersPost, PickMyTrade & PineConnector) · [Webhook JSON Builder](https://proea.app/en/tools/tradingview-webhook-json-builder?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=webhook_builder) · [TradersPost promo code PROEA (20% off for life)](https://proea.app/en/tools/traderspost-cost-calculator?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=traderspost), our partner code
-- **Free Pine v6 indicators (MPL-2.0 and MIT):** [srarr/proea-indicators](https://github.com/srarr/proea-indicators). Where a script has a full desk or toolkit, its folder's README names it.
-- **[Pine Pro Library](https://proea.app/en/pine-library?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=library) ($49 once):** 19 TradingView desks with their full Pine v6 source, 33 files, 11 backtestable strategy twins.
+- **Free Pine v6 indicators, MQL5 and CSV datasets (MPL-2.0 and MIT):** [srarr/proea-indicators](https://github.com/srarr/proea-indicators): Fractal Model, ICT killzones, IFVG, order blocks and FVG, gold sweeps, prop drawdown lines; MIT-licensed full source (`Value Envelope` 688 lines, `ICT Levels Desk` 1,203 lines, `SafePreTradeCheck.mqh`), the [ICT Killzones & Levels](https://github.com/srarr/proea-indicators/blob/main/indicators/ict-killzones-levels/README.md) script published on TradingView (MPL-2.0), and 6 empirical CSV studies (`tradingview-repaint-census.csv`, `paid-tradingview-indicators-2026.csv`, `trading-software-3yr-cost-2026.csv`, `xauusd-session-killzone-playbook-2026.csv`, `ai-pine-v6-benchmark.csv`, `ai-mql5-benchmark.csv`). Where a script has a full desk or toolkit, its folder's README names it.
+- **[Pine Pro Library](https://proea.app/en/pine-library?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=library) ($49 once):** 19 TradingView desks with their full Pine v6 source, 33 files, 11 backtestable strategy twins. [How it compares with LuxAlgo](https://proea.app/en/alternatives/luxalgo?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=library).
 - **[TradeLens](https://proea.app/en/tradelens?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=tradelens) ($47 once):** a trading journal you host yourself.
 - **[MTR FullSystemEA](https://proea.app/en/ea/mtr-source?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=mtr) ($49 once):** 21 uncompiled MQL5 files (16,923 lines) for MetaTrader 5 XAUUSD M5. Risk: High. Modelled max drawdown 73%, not live results.
 - **[Complete Suite](https://proea.app/en/pricing?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=suite#suite) ($149 once):** Pine Pro Library plus 12 tools with their source and all 8 PDF guides.
-- **For agents:** the machine-readable catalog [`proea.app/llms.txt`](https://proea.app/llms.txt); the product pages above each have a `.md` twin (append `.md` to the path).
+- **For agents:** the machine-readable catalog [`proea.app/llms.txt`](https://proea.app/llms.txt?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=llms); the product pages above each have a `.md` twin (append `.md` to the path).
 - **Checksums and refunds (FLAWLESS FRANCIUM CO., LTD.):** SHA-256 manifests at [proea.app/en/verify](https://proea.app/en/verify?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=trust) · [Refund Policy §1 & §4](https://proea.app/en/legal/refunds?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=trust)
 - **Buyer guides:** [Buy TradingView Webhook Strategy Source](https://proea.app/en/blog/buy-tradingview-webhook-pine-script-strategy-source-code?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=guides) · [Edgeful Alternatives](https://proea.app/en/alternatives/edgeful?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=guides) · [Self-Hosted Journal vs TradeZella](https://proea.app/en/blog/self-hosted-trading-journal-vs-tradezella?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=guides)
 

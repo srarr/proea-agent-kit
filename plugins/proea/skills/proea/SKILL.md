@@ -118,6 +118,7 @@ Worked questions, each with the calls it takes:
 - Ask your AI agent for a pre-trade desk check: session, news, stats, size and rules: https://proea.app/en/agents/pre-trade-desk
 - Ask your AI agent to turn an MT4 indicator into Pine Script and check it: https://proea.app/en/agents/mt4-to-pine-check
 - Ask your AI agent to backtest your trading rules on your own price file: https://proea.app/en/agents/backtest-my-rules
+- Ask your AI agent which indicator in your trading bot does the work: https://proea.app/en/agents/bot-stack-test
 - Ask your AI agent to check an MT5 Expert Advisor before a prop challenge: https://proea.app/en/agents/mt5-ea-prop-check
 - Ask your AI agent how much room your prop accounts have left today: https://proea.app/en/agents/prop-account-status
 - Ask your AI agent why your prop challenge failed: https://proea.app/en/agents/failed-prop-challenge-review

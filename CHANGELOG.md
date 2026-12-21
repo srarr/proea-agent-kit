@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+
+- One question for a trading bot's indicator filters, `/proea:stack`: which filter does the work. The rules run in full and again without each entry filter, every run from the same first bar, after fees and slippage and with an out-of-sample part; each filter's row says whether the trades changed and counts its unique vetoes (the bars on which it alone kept the entry shut). Then the full rules' win rate and payoff go through a Monte Carlo.
+- `backtest_strategy` takes `remove_each` for that test, and reads two more indicators: McGinley Dynamic (`mcginley`, its constant k in `mult`) and Bollinger band width (`bbw`: the width, its average, or the width over its average). The same 46 read-only tools; 16 worked questions now.
+- Real runs of 14 questions in `examples/`. The bot stack question's run is on made-up bars, and its example says so.
+- README only (not written by the site's kit script): it opens with the stack question, a paste-in prompt for an agent, and the jq and curl one-liner that sends the stack with `remove_each`, with links to the free MIT Bot Stack strategy for TradingView and the page that runs the Bot Stack's own roles, each switchable, in a browser; a Codex CLI install (`codex mcp add` with `--url`, or `[mcp_servers]` in `~/.codex/config.toml`); the companion repository's lines move under Free source and full desks; the `skill.md` and `llms.txt` links carry the same tags as the other proea.app links.
+
 ## 1.2.0
 
 - One question for an MT5 Expert Advisor, `/proea:ea`: what a trade server would reject in the source, what is left over from MQL4, and what the code does that prop firms write rules about, with the firm's own rule on each and the date it was read.
