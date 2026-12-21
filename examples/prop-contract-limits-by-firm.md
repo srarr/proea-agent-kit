@@ -23,4 +23,4 @@ Run on 2026-12-04 14:00 UTC, by the same code the server runs. Ask it now and th
 
 12 calls, each firm's lead plan for that size: ProEA's dated answer with the firm's pages, then the terms the agent read on those pages on 7 Dec 2026. 2 firms' pages refused every fetch, so their one answer stays on ProEA's dated reading and says so. Lucid prints its daily loss limit amount only on a page that refused the fetch: the run named it as not read, and the answer takes ProEA's reading of it and says so.
 
-The page: https://proea.app/en/agents/prop-contract-limits-by-firm
+The page: [proea.app/en/agents/prop-contract-limits-by-firm](https://proea.app/en/agents/prop-contract-limits-by-firm?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=example)

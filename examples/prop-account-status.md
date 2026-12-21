@@ -14,4 +14,4 @@ Run on 2026-12-04 14:00 UTC, by the same code the server runs. Ask it now and th
 
 3 calls, one per account. The accounts and their results are made up to show the shape of the answer; the arithmetic is the tool's own, on rules with the read dates shown. Each answer also carries a link that opens the same account in the browser workspace.
 
-The page: https://proea.app/en/agents/prop-account-status
+The page: [proea.app/en/agents/prop-account-status](https://proea.app/en/agents/prop-account-status?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=example)

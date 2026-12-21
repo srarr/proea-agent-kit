@@ -12,4 +12,4 @@ Run on 2026-12-04 14:00 UTC, by the same code the server runs. Ask it now and th
 
 ProEA's one call, on the days an agent adds up from the platform's history. The days here are made up; the platform's own call comes before this one, belongs to the platform, and is not run on this page.
 
-The page: https://proea.app/en/agents/mt5-ctrader-prop-account-check
+The page: [proea.app/en/agents/mt5-ctrader-prop-account-check](https://proea.app/en/agents/mt5-ctrader-prop-account-check?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=example)

@@ -14,4 +14,4 @@ Run on 2026-12-04 14:00 UTC, by the same code the server runs. Ask it now and th
 
 Three calls. Each weekday row of an opening range table is about a fifth of its sessions: too few to act on alone, and the same goes for a few points between the 15 and the 30 minute range. The gap table holds two years of daily sessions.
 
-The page: https://proea.app/en/agents/opening-range-gap-stats
+The page: [proea.app/en/agents/opening-range-gap-stats](https://proea.app/en/agents/opening-range-gap-stats?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=example)

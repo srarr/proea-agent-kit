@@ -22,4 +22,4 @@ Run on 2026-12-04 14:00 UTC, by the same code the server runs. Ask it now and th
 
 11 calls: one list, then two per firm that allows bots. A firm the VPS table doesn't hold answers with the firms it does.
 
-The page: https://proea.app/en/agents/bot-friendly-prop-firms
+The page: [proea.app/en/agents/bot-friendly-prop-firms](https://proea.app/en/agents/bot-friendly-prop-firms?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=example)

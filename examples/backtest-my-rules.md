@@ -14,4 +14,4 @@ Run on 2026-12-04 14:00 UTC, by the same code the server runs. Ask it now and th
 
 Three calls on 2,500 made-up daily bars (a random walk), not a market, the backtester page's sample walk run on, so the numbers show what the tools return, not how the rules do on a real market. 51 trades is a small sample: the sample-size page says how far a win rate from that many can sit from the true one. Send your own file to learn how the rules did on it.
 
-The page: https://proea.app/en/agents/backtest-my-rules
+The page: [proea.app/en/agents/backtest-my-rules](https://proea.app/en/agents/backtest-my-rules?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=example)

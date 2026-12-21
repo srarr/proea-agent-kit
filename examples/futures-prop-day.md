@@ -16,4 +16,4 @@ Run on 2026-12-04 14:00 UTC, by the same code the server runs. Ask it now and th
 
 Five calls. Between the two contract-limit calls the agent reads Topstep's pages (the scaling plan from its picture) and sends their terms back, here as read 2026-12-07; the other answers are on the run's clock. The agent puts them in one plan and links each page.
 
-The page: https://proea.app/en/agents/futures-prop-day
+The page: [proea.app/en/agents/futures-prop-day](https://proea.app/en/agents/futures-prop-day?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=example)

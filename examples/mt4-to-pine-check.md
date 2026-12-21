@@ -13,4 +13,4 @@ Run on 2026-12-04 14:00 UTC, by the same code the server runs. Ask it now and th
 
 Two calls on the MQL4 converter page's own example ("EMA + RSI Filter (.mq4)"). The code goes in whole; the table shows its size, not the text.
 
-The page: https://proea.app/en/agents/mt4-to-pine-check
+The page: [proea.app/en/agents/mt4-to-pine-check](https://proea.app/en/agents/mt4-to-pine-check?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=example)
