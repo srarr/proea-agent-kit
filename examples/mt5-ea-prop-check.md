@@ -16,4 +16,4 @@ Run on 2026-12-04 14:00 UTC, by the same code the server runs. Ask it now and th
 
 5 calls on an example written the way an assistant often writes an EA ("A moving-average EA that doubles its lot after a loss"). The code goes in whole; the table shows its size, not the text.
 
-The page: https://proea.app/en/agents/mt5-ea-prop-check
+The page: [proea.app/en/agents/mt5-ea-prop-check](https://proea.app/en/agents/mt5-ea-prop-check?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=example)

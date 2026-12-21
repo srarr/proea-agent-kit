@@ -12,4 +12,4 @@ Run on 2026-12-04 14:00 UTC, by the same code the server runs. Ask it now and th
 
 One call. The account is made up to show the shape of the answer: 19 trades, three losing days where trading went on after two losing trades in a row. The verdict is the tool's own.
 
-The page: https://proea.app/en/agents/failed-prop-challenge-review
+The page: [proea.app/en/agents/failed-prop-challenge-review](https://proea.app/en/agents/failed-prop-challenge-review?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=example)

@@ -14,4 +14,4 @@ Run on 2026-12-21 12:00 UTC, by the same code the server runs. Ask it now and th
 
 Three calls on 2,000 made-up daily bars (a random walk), not a market, the backtester page's sample walk run on. The walk has a small built-in rise (0.03% a bar) that favours longs, so the rows show what the tools return and what chance, that drift and costs do, not how the stack does on a real market. A backtest is the past on the bars sent, not a forecast. Send your own file to learn which filter does the work on it.
 
-The page: https://proea.app/en/agents/bot-stack-test
+The page: [proea.app/en/agents/bot-stack-test](https://proea.app/en/agents/bot-stack-test?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=example)

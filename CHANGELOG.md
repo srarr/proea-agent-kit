@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0
+
+- Two Pine Script commands, `/proea:pine-check` and `/proea:pine-fix`. The first checks your own script for repainting, lookahead and closed bars (`pine_script_check`), converts a v5 script to v6 and checks it again (`pine_v6_convert`), and checks its webhook alert for its receiver (`tradingview_webhook_check`). The second works through the Pine Editor's errors one at a time (`pine_compiler_error` for a message its list lacks). They check; they don't write a script from an idea, and they never say a script compiles. A worked run of the check is in `examples/pine-check.md`; the same 46 read-only tools.
+- The README opens with the install: the plugin's two lines and the server-only command sit under the intro, and the stack test's one-liner follows. Codex CLI, Gemini CLI, Cursor, VS Code, claude.ai and ChatGPT are under Other apps.
+- The TradersPost line under Free source and full desks says what ProEA earns on its code, and that TradersPost's FAQ puts a code's usual length at 12 months.
+- A link to [srarr/prop-firm-skill](https://github.com/srarr/prop-firm-skill) for the prop firm skills alone, a code of conduct (the Contributor Covenant 2.1), and links from the README to the issue forms.
+- The README is written by the site's kit script in full now, the lines first edited on GitHub included, so a release keeps them. The page link at the foot of each example carries the same tags as the README's proea.app links.
+
 ## 1.3.0
 
 - One question for a trading bot's indicator filters, `/proea:stack`: which filter does the work. The rules run in full and again without each entry filter, every run from the same first bar, after fees and slippage and with an out-of-sample part; each filter's row says whether the trades changed and counts its unique vetoes (the bars on which it alone kept the entry shut). Then the full rules' win rate and payoff go through a Monte Carlo.

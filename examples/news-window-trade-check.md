@@ -15,4 +15,4 @@ Run on 2026-12-04 14:00 UTC, by the same code the server runs. Ask it now and th
 
 One call per trade time, plus the rule. Past moments are history: the tool answers any of them.
 
-The page: https://proea.app/en/agents/news-window-trade-check
+The page: [proea.app/en/agents/news-window-trade-check](https://proea.app/en/agents/news-window-trade-check?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=example)

@@ -5,3 +5,5 @@
 **A tool you need:** open an issue saying the job ("which futures firms allow copiers on the evaluation"), not the tool name. Requests decide what gets built next.
 
 **The skill and the plugin:** these files are written from the site's own source (the skill, the tool list), so edits here are overwritten on the next release. Say what's wrong in an issue instead.
+
+**Conduct:** everyone here follows the [code of conduct](CODE_OF_CONDUCT.md).
