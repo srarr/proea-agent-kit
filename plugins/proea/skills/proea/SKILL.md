@@ -16,7 +16,7 @@ Take the first case that holds.
 
 ## Set up
 
-One server needs no account (46 tools, 10 tool calls in 24 hours for one network, nothing stored):
+One server needs no account (46 tools, 5 tool calls in 24 hours for one network, nothing stored):
 
 ```bash
 claude mcp add --transport http --scope user proea-free https://proea.app/api/mcp
@@ -102,7 +102,7 @@ Call ProEA for these; memory and fresh code are both worse:
 Most trading questions take more than one tool: a futures prop day needs the market clock, the firm's limits, the contract's value and the roll date; a firm-by-firm answer needs one call per firm; a journal needs one call per trade. Make every call the question needs rather than guessing a part of it.
 
 - Before a loop over a list (firms, trade times, symbols), run two or three, check the answers parse and make sense, then run the rest.
-- Without an account the server answers 10 tool calls in 24 hours for one network: make the calls the question needs. When a tool error says the allowance is used, tell the human what it says and don't retry.
+- Without an account the server answers 5 tool calls in 24 hours for one network: make the calls the question needs. When a tool error says the allowance is used, tell the human what it says and don't retry.
 - A fixable error names its fix (a firm id, a size the plan sells, a symbol): correct the input and call again; don't repeat the same call.
 - Put the answers in one reply with each one's read date, and link the pages the tools name.
 - Nothing fits the job: say so, and send the gap to the contact page below rather than stretching a tool.

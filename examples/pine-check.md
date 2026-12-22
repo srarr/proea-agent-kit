@@ -43,7 +43,7 @@ plot(fast, "EMA 20", color = color.new(color.blue, 0))
 
 **The answer the skill asks for,** from these four:
 
-- Line 3, still marked after the conversion: Future lookahead leak: barmerge.lookahead_on without [1] offset. Calling request.security() with lookahead_on and an unshifted expression lets historical intraday bars see the finished higher-timeframe bar before it closes. Fix: Index the higher-timeframe expression with [1] (e.g. high[1] or close[1]) when pairing it with barmerge.lookahead_on, or use barmerge.lookahead_off.
+- Line 3, still marked after the conversion: Future lookahead leak: barmerge.lookahead_on without [1] offset. Calling request.security() with lookahead_on and an unshifted expression lets historical intraday bars see the finished higher-timeframe bar before it closes. Fix: Request expression[1] paired with lookahead = barmerge.lookahead_on, for example close[1]. Never use lookahead_on without the [1].
 - Converted to v6: The header now says //@version=6 (line 1); transp = folded into color.new() (plot) (line 8); when = moved into an if block (strategy.entry) (line 6); when = moved into an if block (strategy.close) (line 7).
 - One decision, line 2: strategy() doesn't set margin_long or margin_short. In force: Keep v5: margin_long = 0, margin_short = 0. v5 strategies defaulted to 0% margin, which never checks the funds available. v6 defaults to 100%, which can bring margin calls the v5 backtest never had. Setting 0 keeps the v5 backtest. Set your broker's values if you want a realistic one.
 - The alert message: {{strategy.order.action}} is text, outside quotes. TradingView writes buy or sell, for the executed order here, which is not JSON on its own. Wrap it: "{{strategy.order.action}}".

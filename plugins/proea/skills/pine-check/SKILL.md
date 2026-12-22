@@ -15,7 +15,7 @@ Answer with ProEA's tools, not from memory: the check reads every line, and a sc
 
 No script yet? Ask for it in one line: the whole script, from its `//@version` line to the last line.
 
-**Calls,** in this order. Without a ProEA account the server answers 10 tool calls in 24 hours for one network, so make these and no others:
+**Calls,** in this order. Without a ProEA account the server answers 5 tool calls in 24 hours for one network, so make these and no others:
 
 1. `pine_script_check` with `code`: the script exactly as given.
 2. If its `version` is 5: `pine_v6_convert` with the same `code`, then `pine_script_check` again on the `code` it returns. Each row of `decisions` says which behaviour the returned code keeps (`in_force`): name each one, and call `pine_v6_convert` again with `choices` only if the human picks the other. Version 4 or older: TradingView's Pine Editor converts it to v5 first. Say so, and check the v5 script once they have it.

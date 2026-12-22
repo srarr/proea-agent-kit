@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+
+- Without an account the server answers 5 tool calls in 24 hours for one network, where it answered 10. The manifests, the README and the guide say so.
+
 ## 1.4.0
 
 - Two Pine Script commands, `/proea:pine-check` and `/proea:pine-fix`. The first checks your own script for repainting, lookahead and closed bars (`pine_script_check`), converts a v5 script to v6 and checks it again (`pine_v6_convert`), and checks its webhook alert for its receiver (`tradingview_webhook_check`). The second works through the Pine Editor's errors one at a time (`pine_compiler_error` for a message its list lacks). They check; they don't write a script from an idea, and they never say a script compiles. A worked run of the check is in `examples/pine-check.md`; the same 46 read-only tools.
