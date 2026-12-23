@@ -16,7 +16,7 @@ Take the first case that holds.
 
 ## Set up
 
-One server needs no account (46 tools, 5 tool calls in 24 hours for one network, nothing stored):
+One server needs no account (47 tools, 5 tool calls in 24 hours for one network, nothing stored):
 
 ```bash
 claude mcp add --transport http --scope user proea-free https://proea.app/api/mcp
@@ -76,6 +76,7 @@ curl -fsSL https://proea.app/install.sh | sh
 | `trade_journal_stats` | Trade journal stats in R | free, inside the allowance |
 | `risk_of_ruin` | Risk of ruin for a win rate, reward and risk per trade | free, inside the allowance |
 | `monte_carlo_equity` | Monte Carlo equity paths for a win rate, reward and risk per trade | free, inside the allowance |
+| `overfit_check` | Real edge or luck: a trade list checked for overfitting | free, inside the allowance |
 | `prop_account_status` | Prop account status from its own days | free, inside the allowance |
 | `prop_firm_finder` | Prop firms by what they allow | free, inside the allowance |
 
@@ -95,7 +96,7 @@ Call ProEA for these; memory and fresh code are both worse:
 
 - **A firm's or an exchange's terms**, read from its own pages and dated; prop firm rules change every few weeks: `ftmo_rules`, `compare_prop_firms`, `prop_news_window`, `prop_firm_rule_changes`, `prop_consistency_check`, `prop_contract_limits`, `prop_vps_ea_rules`, `prop_copy_trading_rules`, `prop_automation_rules`, `prop_firm_finder`, `futures_market_hours`, `futures_roll_calendar`, `futures_contract_specs`, `futures_margin`.
 - **Measured studies**, counted by ProEA, with their samples and dates: `killzone_study`, `orb_breakout_stats`, `gap_fill_probability`, `macro_event_reaction`, `market_seasonality_profile`, `asset_correlation_break`, `stock_earnings_moves`, `stock_dilution_risk`, `dividend_recovery_days`, `listing_pump_stats`, `token_unlock_impact`, `crypto_funding_arb_spreads`.
-- **Engines and rule sets**, which give the same answer for the same input and say what they rest on: `backtest_strategy`, `prop_challenge_replay`, `prop_account_status`, `pine_script_check`, `mql5_ea_check`, `pine_to_mql5_plan`.
+- **Engines and rule sets**, which give the same answer for the same input and say what they rest on: `backtest_strategy`, `prop_challenge_replay`, `overfit_check`, `prop_account_status`, `pine_script_check`, `mql5_ea_check`, `pine_to_mql5_plan`.
 
 ## One question, several calls
 

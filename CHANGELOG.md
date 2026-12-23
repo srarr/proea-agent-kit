@@ -2,6 +2,7 @@
 
 ## 1.5.0
 
+- One tool more on the server, `overfit_check`: whether luck could have made a trade list's result after as many versions as were tried, how many tries it holds up to, the cost a trade that ends it, how much of it a few trades carry, and the drop to expect. 47 read-only tools and 16 worked questions now.
 - Without an account the server answers 5 tool calls in 24 hours for one network, where it answered 10. The manifests, the README and the guide say so.
 
 ## 1.4.0

@@ -4,7 +4,7 @@
 
 The engine is checked against outside code: its indicators against TA-Lib's, value by value, wherever TA-Lib has the same one; its trades against backtesting.py's on three rule sets; McGinley Dynamic, which TA-Lib lacks, against an independent implementation of its formula.
 
-**Free without an account or an API key: 5 tool calls in 24 hours for one network.** The server is hosted (`https://proea.app/api/mcp`, streamable HTTP, read-only), so nothing runs on your machine: 46 tools and 16 worked questions. Each answer links the proea.app page that does the same job, so a person can check it. Operated by **ProEA** (**FLAWLESS FRANCIUM CO., LTD.**, [`proea.app`](https://proea.app/?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=intro)); this repository is its free MCP server kit.
+**Free without an account or an API key: 5 tool calls in 24 hours for one network.** The server is hosted (`https://proea.app/api/mcp`, streamable HTTP, read-only), so nothing runs on your machine: 47 tools and 16 worked questions. Each answer links the proea.app page that does the same job, so a person can check it. Operated by **ProEA** (**FLAWLESS FRANCIUM CO., LTD.**, [`proea.app`](https://proea.app/?utm_source=github&utm_medium=readme&utm_campaign=proea_agent_kit&utm_content=intro)); this repository is its free MCP server kit.
 
 ## Install
 
@@ -286,6 +286,7 @@ It prints the rules as the tool read them, the in-sample and out-of-sample resul
 | `trade_journal_stats` | Trade journal stats in R |
 | `risk_of_ruin` | Risk of ruin for a win rate, reward and risk per trade |
 | `monte_carlo_equity` | Monte Carlo equity paths for a win rate, reward and risk per trade |
+| `overfit_check` | Real edge or luck: a trade list checked for overfitting |
 | `prop_account_status` | Prop account status from its own days |
 | `prop_firm_finder` | Prop firms by what they allow |
 

@@ -1,6 +1,6 @@
 # ProEA trading tools
 
-Trading tools for Claude: 46 read-only tools on ProEA's hosted MCP server, a guide skill, and 16 worked questions and two Pine Script skills as commands. No account and no API key: the server answers 5 tool calls in 24 hours for one network.
+Trading tools for Claude: 47 read-only tools on ProEA's hosted MCP server, a guide skill, and 16 worked questions and two Pine Script skills as commands. No account and no API key: the server answers 5 tool calls in 24 hours for one network.
 
 ## Install
 
