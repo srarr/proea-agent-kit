@@ -24,7 +24,7 @@ No script yet? Ask for it in one line: the whole script, from its `//@version` l
 **Read the answers:**
 
 - `repaint_findings`: each with its line, what it does and its fix. The check reads the code; it doesn't run it. Read each line it names. If the line already does what the fix asks (an expression indexed `[1]` on the next line of a long call, say), say so rather than repeat the finding.
-- `metrics.waits_for_bar_close`: `false` means nothing in the script tests `barstate.isconfirmed`. In an indicator, a signal or an `alert()` can then show or fire while the bar is still forming, and be gone when it closes. A `strategy()` without `calc_on_every_tick` runs once a bar closes anyway: check its `alert()` calls.
+- `metrics.waits_for_bar_close`: `false` means nothing in the script tests `barstate.isconfirmed`, so a signal or an `alert()` can show or fire while the bar is still forming, and be gone when it closes. A `strategy()` with `calc_on_every_tick` and `calc_on_order_fills` off answers `true` without the test: TradingView runs it only when a bar closes, its `alert()` calls included.
 - `v6_findings`: what v6 rejects or runs differently, with `compiler_says`, TradingView's own message, where one applies.
 - The webhook answer: `ready`, each issue with its fix, and `sample_as_received`, the message as the receiver would get it.
 
